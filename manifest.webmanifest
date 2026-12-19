@@ -1,8 +1,8 @@
 {
-  "name": "노톡 NoTalk",
-  "short_name": "노톡",
-  "description": "노톡(NoTalk) — 연락하지 않는 용기. 노컨택 스트릭, 가짜 톡방, 2AM SOS, 감정 일기. 100% 로컬 저장.",
-  "lang": "ko",
+  "name": "NoTalk",
+  "short_name": "NoTalk",
+  "description": "NoTalk — the courage not to text back. No-contact streak, fake chat, 2AM SOS breathing, mood journal. 100% local.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

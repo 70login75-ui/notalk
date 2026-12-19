@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko" data-theme="rose">
+<html lang="en" data-theme="rose">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>노톡 NoTalk — 연락하지 않는 용기</title>
-<meta name="description" content="NoTalk (노톡) v0.3 — a bilingual no-contact companion: streak counter, fake chat that never sends, 2AM SOS breathing room, mood journal. 100% local.">
+<title>NoTalk — The Courage Not to Text</title>
+<meta name="description" content="NoTalk — the courage not to text back. A no-contact streak counter, a fake chat that never sends, 2AM SOS breathing room, and a mood journal. 100% local.">
 <meta name="theme-color" content="#351A27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -184,17 +184,6 @@ textarea.input { resize: vertical; min-height: 84px; line-height: 1.5; }
 .brand-name { font-weight: 800; font-size: 18px; letter-spacing: -.03em; }
 .brand-sub { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; color: var(--muted); margin-left: 2px; }
 .topbar-right { display: flex; align-items: center; gap: 8px; }
-.lang-switch {
-  display: flex; background: var(--soft); border-radius: 999px; padding: 3px; gap: 2px;
-  border: 1px solid var(--line);
-}
-.lang-switch button {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted);
-  transition: background .15s, color .15s;
-}
-.lang-switch button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
-.lang-switch .flag { font-size: 12px; }
 .user-chip {
   display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px 4px 4px;
   border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
@@ -1019,8 +1008,8 @@ body::before {
 /* ---------- i18n ---------- */
 const TXT = {
   brand: ['노톡', 'NoTalk'],
-  brand_sub: ['NoTalk', '노톡'],
-  doc_title: ['노톡 NoTalk — 연락하지 않는 용기', 'NoTalk — The courage to not text back'],
+  brand_sub: ['NoTalk', ''],
+  doc_title: ['노톡 NoTalk — 연락하지 않는 용기', 'NoTalk — The Courage Not to Text'],
   tagline: ['연락하지 않는 용기, 같이 버틸게요', 'The courage not to text back — we hold the line with you'],
 
   nav_home: ['홈', 'Home'],
@@ -1449,9 +1438,6 @@ const TXT = {
   ago_min: ['{n}분 전', '{n}m ago'],
   ago_hour: ['{n}시간 전', '{n}h ago'],
   ago_yday: ['어제', 'yesterday'],
-  lang_ko: ['KR', 'KR'],
-  lang_en: ['EN', 'EN'],
-  a11y_lang: ['언어 전환', 'Switch language'],
   a11y_menu: ['메뉴', 'Menu'],
   sidebar_tagline: ['연락하지 않는 용기, 같이 버틸게요.', 'The courage not to text back.'],
   btn_login_short: ['로그인', 'Log in'],
@@ -1498,7 +1484,6 @@ const PRIVACY = {
 
 /* ---------- utils ---------- */
 const K = {
-  lang: 'notalk_v1_lang',
   users: 'notalk_v1_users',
   session: 'notalk_v1_session',
   sessionTmp: 'notalk_v1_session_tmp',
@@ -1627,21 +1612,12 @@ function ico(name, size) {
   return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
 }
 
-function flagSvg(k){
-  if(k==='kr') return '<svg width="15" height="11" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" rx="2.5" fill="#fff"/><circle cx="12" cy="8" r="3.6" fill="#CD2E3A"/><path d="M8.4 8a3.6 3.6 0 0 0 7.2 0 3.6 3.6 0 0 0-3.6 0 3.6 3.6 0 0 0 3.6 0" fill="#0047A0"/><circle cx="12" cy="8" r="3.6" fill="none" stroke="#CD2E3A" stroke-width=".9"/><g stroke="#1B1B1B" stroke-width="1.1"><path d="M3.2 5.2l2.4-1.4M2.4 8l2.4-1.4M6 6l-.8-1.4"/><path d="M18.4 10.8l2.4-1.4M20.6 12.4l.8-1.4M17.6 12.4l2.4-1.4"/></g></svg>';
-  return '<svg width="15" height="11" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" rx="2.5" fill="#fff"/><g fill="#B22234"><rect y="0" width="24" height="2"/><rect y="3" width="24" height="2"/><rect y="6" width="24" height="2"/><rect y="9" width="24" height="2"/><rect y="12" width="24" height="2"/><rect y="15" width="24" height="1"/></g><rect width="10.5" height="8.6" fill="#3C3B6E"/></svg>';
-}
 function brandMark() {
   return '<img class="brand-mark" src="' + NOTALK_ICON_URI + '" alt="" aria-hidden="true" draggable="false">';
 }
 function brandHtml(extraClass) {
-  return '<div class="brand ' + (extraClass || '') + '">' + brandMark() + '<div><span class="brand-name">' + esc(t('brand')) + '</span><span class="brand-sub">' + esc(t('brand_sub')) + '</span></div></div>';
-}
-function langSwitchHtml() {
-  return '<div class="lang-switch" role="group" aria-label="' + esc(t('a11y_lang')) + '">' +
-    '<button type="button" id="langKo" class="' + (ui.lang === 'ko' ? 'on' : '') + '" onclick="setLang(\'ko\')"><span class="flag">' + flagSvg('kr') + '</span>KR</button>' +
-    '<button type="button" id="langEn" class="' + (ui.lang === 'en' ? 'on' : '') + '" onclick="setLang(\'en\')"><span class="flag">' + flagSvg('us') + '</span>EN</button>' +
-    '</div>';
+  const sub = t('brand_sub');
+  return '<div class="brand ' + (extraClass || '') + '">' + brandMark() + '<div><span class="brand-name">' + esc(t('brand')) + '</span>' + (sub ? '<span class="brand-sub">' + esc(sub) + '</span>' : '') + '</div></div>';
 }
 function initials(name) {
   const n = (name || '').trim();
@@ -1769,19 +1745,16 @@ function toast(msg) {
   setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 260); }, 2300);
 }
 
-/* ---------- settings / language ---------- */
-function setLang(lang) {
-  ui.lang = lang === 'en' ? 'en' : 'ko';
-  saveLS(K.lang, ui.lang);
-  document.documentElement.lang = ui.lang;
-  document.title = t('doc_title');
-  render();
-}
+/* ---------- language (always follows the device, no manual toggle) ---------- */
 function detectLang() {
-  const saved = loadLS(K.lang);
-  if (saved === 'ko' || saved === 'en') return saved;
-  const nav = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
+  const nav = (navigator.languages?.[0] || navigator.language || '').toLowerCase();
   return nav.startsWith('ko') ? 'ko' : 'en';
+}
+function syncLangFromDevice() {
+  const next = detectLang();
+  if (next === ui.lang) return;
+  ui.lang = next;
+  render();
 }
 
 /* ---------- auth view ---------- */
@@ -1847,7 +1820,7 @@ function renderAuth() {
   }
 
   return '<div class="auth-wrap">' +
-    '<div class="auth-topbar">' + brandHtml() + langSwitchHtml() + '</div>' +
+    '<div class="auth-topbar">' + brandHtml() + '</div>' +
     '<div class="auth-grid">' + art +
       '<div class="auth-card card">' +
         '<div class="auth-tabs" role="tablist">' +
@@ -2138,7 +2111,6 @@ function renderShell() {
   return '<header class="topbar">' +
       brandHtml() +
       '<div class="topbar-right">' +
-        langSwitchHtml() +
         '<button type="button" class="user-chip" onclick="go(\'mypage\')" aria-label="' + esc(t('nav_mypage')) + '"><span class="avatar">' + esc(initials(currentNickname())) + '</span><span class="uname">' + esc(currentNickname()) + '</span></button>' +
       '</div>' +
     '</header>' +
@@ -3038,14 +3010,14 @@ function viewMypage() {
     ? '<div class="card plan-card pro">' +
         '<div class="eyebrow">' + esc(t('my_plan_eyebrow')) + '</div>' +
         '<div class="plan-name-row"><span class="plan-name">' + esc(t('my_plan_pro')) + '</span><span class="pill pill-gold">✦ PRO</span></div>' +
-        '<div class="price-row"><span class="amount">' + (isKo() ? '4,900원' : '$39.99') + '</span><span class="per">' + (isKo() ? '/ 월' : '/ 년') + '</span></div>' +
+        '<div class="price-row"><span class="amount">' + (isKo() ? '4,900원' : '$39.99') + '</span><span class="per">' + esc(isKo() ? t('pw_plan_per_month') : t('pw_plan_per_year')) + '</span></div>' +
         '<div class="hint">' + esc(t('my_plan_pro_d')) + '</div>' +
         '<button type="button" class="btn btn-ghost btn-block" id="btnProOff" style="margin-top:14px" onclick="openModal(\'confirmProOff\')">' + esc(t('my_pro_off')) + '</button>' +
       '</div>'
     : '<div class="card plan-card">' +
         '<div class="eyebrow">' + esc(t('my_plan_eyebrow')) + '</div>' +
         '<div class="plan-name-row"><span class="plan-name">' + esc(t('my_plan_free')) + '</span><span class="pill">' + esc(t('free')) + '</span></div>' +
-        '<div class="price-row"><span class="amount">' + (isKo() ? '4,900원' : '$3.99') + '</span><span class="per">' + (isKo() ? '/ 월' : '/ 주 · $39.99 / 년') + '</span></div>' +
+        '<div class="price-row"><span class="amount">' + (isKo() ? '4,900원' : '$3.99') + '</span><span class="per">' + esc(isKo() ? t('pw_plan_per_month') : t('pw_plan_per_week') + ' · $39.99 ' + t('pw_plan_per_year')) + '</span></div>' +
         '<div class="hint">' + esc(t('my_plan_free_d', { limit: limit })) + '</div>' +
         '<button type="button" class="btn btn-accent btn-block" id="btnUpgrade" style="margin-top:14px" onclick="openModal(\'paywall\')">' + ico('crown', 17) + esc(t('my_upgrade')) + '</button>' +
       '</div>';
@@ -3329,7 +3301,7 @@ function confirmResetAll() {
     const del = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.indexOf('notalk_v1_') === 0 && k !== K.lang) del.push(k);
+      if (k && k.indexOf('notalk_v1_') === 0) del.push(k);
     }
     del.forEach((k) => localStorage.removeItem(k));
   } catch (e) {}
@@ -3628,9 +3600,13 @@ function boot() {
   }
   render();
   startStreakTicker();
+  // 기기 언어가 바뀌면 클릭 없이 자동으로 따라간다 (수동 KR/EN 전환 버튼 없음)
+  window.addEventListener('languagechange', syncLangFromDevice);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) syncLangFromDevice(); });
   // expose a tiny read-only diagnostic for verification
   window.__notalk = {
     missingI18n: () => Array.from(missingI18n),
+    lang: () => ui.lang,
     version: '0.1',
   };
 }
