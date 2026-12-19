@@ -1,4 +1,4 @@
-# 노톡 NoTalk (v0.2)
+# 노톡 NoTalk (v0.3)
 
 연락하지 않는 용기를 돕는 한국어·영어 듀얼 지원 독립 PWA입니다. 서버·계정·결제 연동 없이 100% 브라우저 `localStorage`에서만 동작합니다.
 
@@ -13,4 +13,4 @@
 
 실행 주소: https://70login75-ui.github.io/notalk/
 
-PWA: `manifest.webmanifest` + `sw.js`(네트워크 우선, 오프라인 시 캐시) + 와인 달 아이콘(`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`). 소스는 `apps/notalk/src/`(style.css · avatar.js · app1~3.js · shell.html)를 `apps/notalk/build.py`로 합쳐 `apps/notalk/index.html`을 만듭니다.
+PWA: `manifest.webmanifest` + `sw.js`(네트워크 우선, 오프라인 시 캐시) + 3번 마스코트 아이콘(`icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — 따뜻한 블러시 배경 `#FFF8F7→#FBEAE9`에 초승달+웅크린 인물을 가운데 정렬, 마스케어블 80% 안전권 안에 배치). 상단 헤더 로고(`.brand-mark`)와 파비콘도 같은 마스코트 아이콘 버전(96px WebP/64px PNG data URI)으로 통일. 소스는 `apps/notalk/src/`(style.css · avatar.js · app1~3.js · shell.html)를 `apps/notalk/build.py`로 합쳐 `apps/notalk/index.html`을 만듭니다.
