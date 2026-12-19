@@ -1,0 +1,32 @@
+{
+  "name": "노톡 NoTalk",
+  "short_name": "노톡",
+  "description": "노톡(NoTalk) — 연락하지 않는 용기. 노컨택 스트릭, 가짜 톡방, 2AM SOS, 감정 일기. 100% 로컬 저장.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7E9EA",
+  "theme_color": "#351A27",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
