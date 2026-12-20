@@ -1,7 +1,7 @@
 {
   "name": "NoTalk",
   "short_name": "NoTalk",
-  "description": "NoTalk — the courage not to text back. No-contact streak, fake chat, 2AM SOS breathing, mood journal. 100% local.",
+  "description": "NoTalk — the courage not to text back. No-contact streak, fake chat, SOS breathing, mood journal. 100% local.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NoTalk — The Courage Not to Text</title>
-<meta name="description" content="NoTalk — the courage not to text back. A no-contact streak counter, a fake chat that never sends, 2AM SOS breathing room, and a mood journal. 100% local.">
+<meta name="description" content="NoTalk — the courage not to text back. A no-contact streak counter, a fake chat that never sends, SOS breathing room, and a mood journal. 100% local.">
 <meta name="theme-color" content="#351A27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -993,6 +993,144 @@ body::before {
 [data-theme="midnight"] .prompt-card { color: #3A1622; }
 [data-theme="midnight"] .tabbar { --brand: #4A1F2B; }
 
+/* ============================================================
+   v0.6 — contact log, trigger top 3, SOS cards/voice, photo vault, burn, backup banner
+   ============================================================ */
+/* reached-out log card */
+.reached-card .section-head { align-items: flex-start; }
+.reached-summary { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.reached-chart { display: flex; align-items: flex-end; gap: 6px; height: 74px; margin-top: 12px; padding: 0 2px; }
+.reached-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; min-width: 0; }
+.reached-bar { width: 100%; max-width: 28px; border-radius: 7px 7px 4px 4px; background: linear-gradient(180deg, #E8A0AE, #C96A80); }
+.reached-bar.ghost { background: var(--soft2); }
+.reached-x { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.reached-list { display: flex; flex-direction: column; margin-top: 10px; }
+.reached-row { display: flex; align-items: flex-start; gap: 8px; padding: 9px 0; }
+.reached-row + .reached-row { border-top: 1px dashed var(--line); }
+.rr-when { flex: none; width: 104px; display: flex; flex-direction: column; }
+.rr-when b { font-size: 12.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+.rr-when span { font-size: 11.5px; color: var(--muted); margin-top: 1px; line-height: 1.35; word-break: keep-all; }
+.rr-note { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; color: var(--ink2); word-break: break-word; }
+.rr-del { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: none; color: var(--muted); }
+.rr-del:hover { background: var(--danger-bg); color: var(--danger); }
+.reached-empty { padding: 14px 8px 4px; }
+
+/* trigger top 3 */
+.trigger-top-list { display: flex; flex-direction: column; gap: 9px; margin-top: 6px; }
+.tr-top-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.tr-rank { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: 11.5px; font-weight: 800; background: var(--soft); color: var(--brand); }
+.tr-name { flex: none; min-width: 56px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.tr-bar { flex: 1; min-width: 26px; height: 8px; border-radius: 999px; background: var(--soft2); overflow: hidden; }
+.tr-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #E8A0AE, #D68595 60%, #F2B48D); }
+.tr-top-item b { flex: none; font-size: 12.5px; color: var(--brand); font-variant-numeric: tabular-nums; }
+.trigger-empty { padding: 4px 0 2px; }
+
+/* trigger tag chips */
+.trig-block { margin-top: 14px; }
+.trig-label { font-size: 12.5px; font-weight: 700; color: var(--ink2); margin-bottom: 7px; }
+.trig-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.trig-chip { padding: 7px 11px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-size: 12.5px; font-weight: 700; color: var(--ink2); line-height: 1.25; }
+.trig-chip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--brand); box-shadow: 0 0 0 2.5px rgba(232, 115, 138, .12); }
+
+/* backup reminder banner + risky-hour notice */
+.backup-banner { display: flex; align-items: flex-start; gap: 11px; padding: 14px 15px; border-radius: 20px; background: linear-gradient(135deg, #FFF6E9, #FDEFEF); border: 1px solid #F3DBC0; box-shadow: var(--shadow-sm); }
+.bb-ico { width: 36px; height: 36px; border-radius: 12px; background: #FBE7C8; color: #9A6E1F; display: grid; place-items: center; flex: none; }
+.bb-body { flex: 1; min-width: 0; }
+.bb-t { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); word-break: keep-all; }
+.bb-d { font-size: 13px; line-height: 1.5; color: var(--sub); margin-top: 3px; word-break: keep-all; }
+.bb-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.backup-banner .btn-sm { min-height: 34px; }
+[data-theme="midnight"] .backup-banner { --ink: #3A1622; --ink2: #5A3642; --sub: #4E2B36; --muted: #6E4753; --line: #EFDADC; }
+.risky-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 13px 15px; border-radius: 20px; background: linear-gradient(135deg, #3A1826, #5A2538); color: #FFF1F4; box-shadow: 0 12px 26px rgba(58, 24, 38, .25); }
+.rb-ico { width: 36px; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, .12); color: #FFD1A8; display: grid; place-items: center; flex: none; }
+.rb-body { flex: 1; min-width: 150px; }
+.rb-t { font-size: 14.5px; font-weight: 800; }
+.rb-d { font-size: 12.5px; line-height: 1.45; color: rgba(255, 232, 238, .9); margin-top: 2px; word-break: keep-all; }
+
+/* SOS quote card + my own line */
+.sos-quote { width: 100%; margin-top: 18px; padding: 15px 16px 12px; border-radius: 20px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .13); text-align: left; }
+.sq-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sq-title { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: #F2DCE0; text-transform: uppercase; }
+.sq-count { font-size: 12px; font-weight: 700; color: rgba(255, 228, 235, .78); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sq-text { font-size: 16.5px; font-weight: 700; line-height: 1.55; letter-spacing: -.02em; color: #FFF3F5; word-break: keep-all; min-height: 50px; }
+.sq-own { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.sq-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+.sos-myline { width: 100%; margin-top: 14px; text-align: left; }
+.sml-title { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: #F2DCE0; margin-bottom: 7px; }
+.sml-row { display: flex; gap: 8px; align-items: stretch; }
+.sml-input { flex: 1; min-width: 0; height: 40px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .08); color: #FFF1F4; padding: 0 12px; font-size: 13.5px; }
+.sml-input::placeholder { color: rgba(255, 228, 235, .55); }
+.sml-row .btn { flex: none; min-height: 40px; }
+
+/* SOS voice notes */
+.sos-voice { width: 100%; margin-top: 14px; padding: 14px 15px; border-radius: 20px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); text-align: left; }
+.sv-head { display: flex; align-items: center; justify-content: space-between; }
+.sv-title { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; letter-spacing: .05em; color: #F2DCE0; text-transform: uppercase; }
+.sv-sub { font-size: 13px; line-height: 1.5; color: #EBD3DA; margin: 6px 0 10px; word-break: keep-all; }
+.sv-hint { font-size: 12px; color: rgba(255, 228, 235, .68); margin-top: 7px; word-break: keep-all; }
+.voice-rec-btn { background: rgba(255, 255, 255, .12); color: #FFE4EB; border: 1px solid rgba(255, 255, 255, .14); }
+.voice-rec-btn:hover { background: rgba(255, 255, 255, .2); }
+.voice-rec-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.voice-dot { width: 10px; height: 10px; border-radius: 50%; background: #F06A80; box-shadow: 0 0 0 4px rgba(240, 106, 128, .25); animation: recPulse 1s ease-in-out infinite; flex: none; }
+@keyframes recPulse { 50% { opacity: .35; transform: scale(.82); } }
+.voice-time { font-size: 13px; font-weight: 700; color: #FFE4EB; flex: 1; min-width: 150px; font-variant-numeric: tabular-nums; }
+.voice-pending { display: flex; flex-direction: column; gap: 9px; }
+.vp-row { display: flex; flex-direction: column; gap: 7px; }
+.vp-t { font-size: 13px; font-weight: 700; color: #FFF1F4; }
+.voice-audio { width: 100%; height: 38px; }
+.vp-actions { display: flex; gap: 8px; }
+.voice-msg { margin-top: 9px; font-size: 13px; line-height: 1.5; color: #FFD9DF; background: rgba(255, 255, 255, .08); border-radius: 12px; padding: 9px 11px; word-break: keep-all; }
+.voice-msg[data-kind="err"] { color: #FFD0D6; background: rgba(240, 106, 128, .18); }
+.voice-list { display: flex; flex-direction: column; gap: 7px; margin-top: 11px; }
+.voice-item { display: flex; align-items: center; gap: 9px; padding: 8px 9px; border-radius: 14px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .1); }
+.voice-play { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; background: rgba(255, 255, 255, .16); color: #FFE4EB; }
+.voice-play.on { background: #E8738A; color: #2B1420; }
+.voice-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.voice-info b { font-size: 13px; font-weight: 800; color: #FFF1F4; }
+.voice-info span { font-size: 11.5px; color: rgba(255, 228, 235, .7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.voice-del { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; color: rgba(255, 228, 235, .85); }
+.voice-del:hover { background: rgba(240, 106, 128, .22); }
+.voice-empty { font-size: 12.5px; color: rgba(255, 228, 235, .65); margin-top: 8px; }
+
+/* real photo vault (IndexedDB thumbs) */
+.pro-card .pc-extra.vault-extra { padding-left: 0; }
+.vault-real { width: 100%; margin-top: 4px; }
+.vault-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.vault-bar .hint { flex: 1; min-width: 150px; }
+.vault-grid { grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.vault-thumb.real { background: var(--soft2); }
+.vault-thumb.real img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vault-del { position: absolute; right: 4px; top: 4px; width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; background: rgba(24, 12, 20, .55); color: #fff; backdrop-filter: blur(4px); }
+.vault-del:hover { background: rgba(181, 72, 93, .9); }
+.vault-empty { margin-top: 9px; padding: 14px 10px; border-radius: 14px; background: var(--soft); font-size: 13px; line-height: 1.5; color: var(--sub); text-align: center; word-break: keep-all; }
+.vault-pin-hint { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; padding: 9px 11px; border-radius: 12px; background: var(--soft); font-size: 12.5px; color: var(--sub); font-weight: 600; line-height: 1.45; }
+.vault-pin-hint .ico { flex: none; color: var(--brand); }
+.vault-pin-hint span { flex: 1; min-width: 140px; word-break: keep-all; }
+.vault-pin-hint .link-btn { font-size: 12.5px; white-space: nowrap; }
+
+/* chat burn (clear) animation */
+.chat-body.burning { position: relative; overflow: hidden; }
+.chat-body.burning .burn-msg { animation: burnAway 1.05s ease-in forwards; transform-origin: center bottom; }
+.chat-body.burning .burn-msg:nth-child(odd) { animation-delay: .1s; }
+@keyframes burnAway {
+  0% { opacity: 1; filter: none; transform: none; }
+  35% { opacity: 1; filter: sepia(1) saturate(4) hue-rotate(-35deg) brightness(1.15); transform: translateY(-2px) scale(1.01); }
+  70% { opacity: .55; filter: grayscale(.7) brightness(.7) blur(.6px); transform: translateY(-10px) scale(.98) rotate(-1deg); }
+  100% { opacity: 0; filter: grayscale(1) brightness(.4) blur(3px); transform: translateY(-20px) scale(.94) rotate(1.5deg); }
+}
+.burn-overlay { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.burn-glow { position: absolute; left: 0; right: 0; bottom: 0; height: 70%; background: radial-gradient(ellipse at 50% 100%, rgba(255, 150, 60, .55), rgba(255, 90, 30, .22) 42%, transparent 74%); animation: burnGlow 1.1s ease-out both; }
+@keyframes burnGlow { 0% { opacity: 0; transform: translateY(30%) scaleY(.6); } 30% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10%) scaleY(1.1); } }
+.ember { position: absolute; bottom: 12%; border-radius: 50%; background: radial-gradient(circle, #FFE9A8, #FF9A3C 55%, rgba(255, 90, 30, 0)); box-shadow: 0 0 8px rgba(255, 150, 60, .8); animation: emberRise 1.05s ease-out forwards; opacity: 0; }
+@keyframes emberRise { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-190px) translateX(14px) scale(.2); } }
+.burn-ash { position: absolute; inset: 0; background: radial-gradient(circle at 30% 70%, rgba(40, 40, 40, .22), transparent 55%), radial-gradient(circle at 70% 40%, rgba(60, 60, 60, .18), transparent 50%); animation: ashFade 1.1s ease-out both; }
+@keyframes ashFade { 0% { opacity: 0; } 55% { opacity: .8; } 100% { opacity: 0; } }
+.burn-label { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); font-size: 12px; font-weight: 800; color: #FFE4C4; background: rgba(30, 12, 10, .55); padding: 5px 11px; border-radius: 999px; letter-spacing: .02em; white-space: nowrap; }
+
+/* draft autosave hint */
+.draft-hint { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+
+
 </style>
 </head>
 <body>
@@ -1001,15 +1139,15 @@ body::before {
 <div id="toastRoot" aria-live="polite"></div>
 <script>
 /* ============================================================
-   NoTalk (노톡) v0.1 — preview prototype
+   NoTalk v0.6 — preview prototype
    100% local (localStorage). No network calls, no payment, no AI API.
    ============================================================ */
 
 /* ---------- i18n ---------- */
 const TXT = {
-  brand: ['노톡', 'NoTalk'],
-  brand_sub: ['NoTalk', ''],
-  doc_title: ['노톡 NoTalk — 연락하지 않는 용기', 'NoTalk — The Courage Not to Text'],
+  brand: ['NoTalk', 'NoTalk'],
+  brand_sub: ['', ''],
+  doc_title: ['NoTalk — 연락하지 않는 용기', 'NoTalk — The Courage Not to Text'],
   tagline: ['연락하지 않는 용기, 같이 버틸게요', 'The courage not to text back — we hold the line with you'],
 
   nav_home: ['홈', 'Home'],
@@ -1032,21 +1170,21 @@ const TXT = {
   guest_name: ['게스트', 'Guest'],
   me_tag: ['나', 'you'],
   coming_later: ['나중에', 'Maybe later'],
-  demo_note: ['v0.1 미리보기 시안 · 실제 결제는 진행되지 않아요', 'v0.1 preview · no real payment will be made'],
+  demo_note: ['v0.6 미리보기 · 실제 결제는 진행되지 않아요', 'v0.6 preview · no real payment will be made'],
 
   /* ---- auth ---- */
   auth_kicker: ['NO CONTACT, WITH COMPANY', 'NO CONTACT, WITH COMPANY'],
   auth_headline: ['연락하지 않는\n용기를 같이 버텨요', 'The courage not to\ntext back — together'],
-  auth_sub: ['새벽 2시에 보내고 싶은 말은 가짜 톡방에 쏟아내고, 10분만 호흡으로 버텨요. 모든 기록은 이 브라우저에만 남아요.', 'Pour the 2 a.m. message into a fake chat, breathe through ten minutes, keep your streak. Everything stays in this browser only.'],
+  auth_sub: ['새벽에 보내고 싶은 말은 가짜 톡방에 쏟아내고, 10분만 호흡으로 버텨요. 모든 기록은 이 브라우저에만 남아요.', 'Pour the late-night message into a fake chat, breathe through ten minutes, keep your streak. Everything stays in this browser only.'],
   auth_f1: ['절대 전송되지 않는 가짜 톡방', 'A fake chat that never sends'],
-  auth_f2: ['4초 들숨 · 6초 날숨 2AM SOS', '4-6 breathing SOS for the 2 a.m. urge'],
+  auth_f2: ['4초 들숨 · 6초 날숨 SOS', '4-6 breathing SOS'],
   auth_f3: ['계정별로 안전하게 분리되는 기록', 'Your records, kept separate per account'],
   auth_local_note: ['모든 데이터는 이 브라우저(localStorage)에만 저장됩니다. 데모용 앱이며 외부 서버로 전송되지 않아요.', 'All data stays in this browser (localStorage). Demo app — nothing is sent to a server.'],
   tab_login: ['로그인', 'Log in'],
   tab_signup: ['회원가입', 'Sign up'],
   login_welcome: ['다시 만나서 반가워요', 'Welcome back'],
   login_sub: ['이메일과 비밀번호로 로그인하세요.', 'Log in with your email and password.'],
-  signup_title: ['노톡 계정 만들기', 'Create your NoTalk account'],
+  signup_title: ['NoTalk 계정 만들기', 'Create your NoTalk account'],
   signup_sub: ['계정마다 카운터·가짜 톡·일기·Pro 상태가 따로 저장돼요.', 'Each account keeps its own streak, chats, journal and Pro status.'],
   lbl_email: ['이메일', 'Email'],
   ph_email: ['you@example.com', 'you@example.com'],
@@ -1071,7 +1209,7 @@ const TXT = {
   have_account: ['이미 계정이 있나요? 로그인', 'Already have an account? Log in'],
   no_account: ['아직 계정이 없나요? 회원가입', "Don't have an account? Sign up"],
   forgot_pw: ['비밀번호를 잊으셨나요?', 'Forgot your password?'],
-  forgot_pw_hint: ['v0.1 데모는 비밀번호 찾기 기능이 없어요. 브라우저 저장소를 지우면 모든 계정이 초기화됩니다.', 'Password recovery is not in the v0.1 demo. Clearing browser storage resets all accounts.'],
+  forgot_pw_hint: ['v0.6 데모는 비밀번호 찾기 기능이 없어요. 브라우저 저장소를 지우면 모든 계정이 초기화됩니다.', 'Password recovery is not in the v0.6 demo. Clearing browser storage resets all accounts.'],
 
   err_email_req: ['이메일을 입력해 주세요.', 'Please enter your email.'],
   err_email_bad: ['이메일 형식이 올바르지 않아요.', 'That email address looks invalid.'],
@@ -1091,14 +1229,14 @@ const TXT = {
   err_pw_new_same: ['새 비밀번호 확인이 일치하지 않아요.', 'New password confirmation does not match.'],
   err_contact_req: ['날짜와 시간을 입력해 주세요.', 'Please pick a date and time.'],
   err_contact_future: ['미래 시간은 설정할 수 없어요. 지금 이후로는 지금 버튼을 눌러 주세요.', 'You cannot pick a future time. Tap "Now" for the present.'],
-  err_import_bad: ['노톡 백업 파일이 아니거나 형식이 올바르지 않아요.', 'This is not a valid NoTalk backup file.'],
+  err_import_bad: ['NoTalk 백업 파일이 아니거나 형식이 올바르지 않아요.', 'This is not a valid NoTalk backup file.'],
   err_import_read: ['파일을 읽지 못했어요. 다시 시도해 주세요.', 'Could not read the file. Please try again.'],
   err_mood_pick: ['오늘 기분을 먼저 골라 주세요.', 'Pick today\'s mood first.'],
   err_journal_empty: ['일기 내용을 입력해 주세요.', 'Write something first.'],
   err_limit_range: ['한도는 1~99 사이로 입력해 주세요.', 'Enter a limit between 1 and 99.'],
   err_pin_len: ['PIN은 숫자 4자리로 입력해 주세요.', 'PIN must be 4 digits.'],
 
-  toast_welcome: ['{name}님, 노톡에 오신 걸 환영해요.', 'Welcome to NoTalk, {name}.'],
+  toast_welcome: ['{name}님, NoTalk에 오신 걸 환영해요.', 'Welcome to NoTalk, {name}.'],
   toast_welcome_back: ['{name}님, 다시 오셨네요. 기록 그대로예요.', 'Welcome back, {name}. Your records are right here.'],
   toast_guest: ['게스트로 둘러보는 중이에요.', 'Browsing as a guest.'],
   toast_logout: ['로그아웃되었습니다.', 'You have been logged out.'],
@@ -1144,7 +1282,7 @@ const TXT = {
   hero_broke: ['연락 끊었어요', 'I broke no contact'],
   hero_reason_label: ['WHY I\'M DOING THIS', 'WHY I\'M DOING THIS'],
   hero_reason_title: ['내가 버티는 이유', 'Why I hold the line'],
-  hero_reason_empty: ['아직 적어둔 이유가 없어요. 새벽 2시에 꺼내볼 한 줄을 지금 적어두세요.', 'No reasons saved yet. Write the one line you\'ll want at 2 a.m.'],
+  hero_reason_empty: ['아직 적어둔 이유가 없어요. 흔들리는 밤에 꺼내볼 한 줄을 지금 적어두세요.', 'No reasons saved yet. Write the one line you\'ll want on a shaky night.'],
   hero_edit_reasons: ['이유 편집', 'Edit reasons'],
   hero_empty_t: ['마지막 연락이 언제였나요?', 'When did you last reach out?'],
   hero_empty_s: ['처음 노컨택을 시작한 날짜와 시간을 정하면, 그 순간부터 초 단위로 세어드려요.', 'Set the date and time you went no contact, and we\'ll count up from that moment to the second.'],
@@ -1156,12 +1294,12 @@ const TXT = {
   unit_times: ['회', '×'],
   quick_chat_t: ['가짜 톡방 열기', 'Open fake chat'],
   quick_chat_s: ['절대 전송되지 않아요', 'Never sends anything'],
-  quick_sos_t: ['2AM SOS 열기', 'Open 2AM SOS'],
+  quick_sos_t: ['SOS 열기', 'Open SOS'],
   quick_sos_s: ['10분만 버텨요', 'Just 10 minutes'],
   quick_journal_t: ['오늘 감정 기록', 'Check in today'],
   quick_journal_s: ['한 줄이면 충분해요', 'One line is enough'],
   quick_edit_why_t: ['이유·Red Flags', 'Reasons & red flags'],
-  quick_edit_why_s: ['새벽 2시에 꺼내볼 카드', 'Cards for the 2 a.m. urge'],
+  quick_edit_why_s: ['흔들리는 밤에 꺼내볼 카드', 'Cards for a shaky night'],
   recent_title: ['최근 기록', 'Recent history'],
   recent_empty: ['아직 기록이 없어요. 오늘 체크인부터 남겨보세요.', 'Nothing recorded yet. Start with today\'s check-in.'],
   ev_start: ['노컨택을 시작했어요', 'No contact started'],
@@ -1219,7 +1357,7 @@ const TXT = {
   chat_msg_note: ['{name}님에게 보내는 글이 아니라, 내려놓는 글이라고 생각해요.', 'These words are for letting go, not for {name}.'],
 
   /* ---- SOS ---- */
-  sos_eyebrow: ['2AM SOS · PANIC ROOM', '2AM SOS · PANIC ROOM'],
+  sos_eyebrow: ['SOS · PANIC ROOM', 'SOS · PANIC ROOM'],
   sos_idle_title: ['지금, 연락하고 싶나요?', 'Feeling like texting right now?'],
   sos_idle_sub: ['대부분의 충동은 10분 안에 가라앉아요. 그 10분을 같이 버텨요. 호흡·이유·타이머가 한 번에 시작돼요.', 'Most urges fade within 10 minutes. Let\'s ride those ten minutes out together — breathing, reasons and a timer start at once.'],
   sos_btn_big: ['SOS', 'SOS'],
@@ -1238,7 +1376,7 @@ const TXT = {
   sos_resume: ['계속하기', 'Resume'],
   sos_reasons_title: ['내가 헤어지기로 한 이유', 'Why I chose to let go'],
   sos_flags_title: ['Red Flags · 최악의 기억', 'Red flags · what hurt'],
-  sos_reasons_empty: ['아직 적어둔 이유가 없어요. 지금 적어두면 새벽 2시에 꺼내볼 수 있어요.', 'No reasons saved yet. Write them now — you\'ll want them at 2 a.m.'],
+  sos_reasons_empty: ['아직 적어둔 이유가 없어요. 지금 적어두면 흔들릴 때 꺼내볼 수 있어요.', 'No reasons saved yet. Write them now — you\'ll want them when the urge hits.'],
   sos_flags_empty: ['아직 적어둔 Red Flag가 없어요.', 'No red flags saved yet.'],
   sos_edit_reasons: ['이유 편집', 'Edit reasons'],
   sos_done_title: ['10분을 버텨냈어요', 'You held on for 10 minutes'],
@@ -1248,7 +1386,7 @@ const TXT = {
   sos_breathe_label: ['BREATHE', 'BREATHE'],
 
   mr_title: ['이유와 Red Flags', 'Reasons & red flags'],
-  mr_sub: ['한 줄에 하나씩 적어주세요. 새벽 2시 SOS에서 바로 꺼내볼 수 있어요.', 'One per line. They show up instantly inside the 2 a.m. SOS room.'],
+  mr_sub: ['한 줄에 하나씩 적어주세요. SOS에서 바로 꺼내볼 수 있어요.', 'One per line. They show up instantly inside the SOS room.'],
   mr_reasons: ['헤어진 이유 · 버티는 이유', 'Why I let go · why I hold on'],
   mr_reasons_ph: ['연락하면 다시 처음으로 돌아간다', 'Reaching out puts me right back at the start'],
   mr_flags: ['Red Flags · 최악의 기억', 'Red flags · what hurt'],
@@ -1296,14 +1434,14 @@ const TXT = {
   v_pin_on_pill: ['켜짐', 'On'],
   v_pin_off_pill: ['꺼짐', 'Off'],
   v_photos_t: ['캡처 · 사진 비밀 보관', 'Private photo vault'],
-  v_photos_d: ['기억하고 싶지 않은 사진을 안전하게 모아두는 곳 (v0.1 UI 미리보기).', 'Keep photos you\'d rather not see lying around (v0.1 UI preview only).'],
+  v_photos_d: ['기억하고 싶지 않은 사진을 이 기기 안에만 안전하게 모아두는 곳이에요. 최대 1280px JPEG로 저장돼요.', 'Keep photos you\'d rather not see lying around — stored on this device only, as JPEG up to 1280px.'],
   v_photos_cap: ['미리보기', 'preview'],
-  v_photos_note: ['v0.1에서는 실제 사진 업로드 없이 UI 미리보기만 보여드려요.', 'In v0.1 this is a UI preview only — no real uploads.'],
+  v_photos_note: ['사진은 이 기기(IndexedDB)에만 저장되고, PIN 잠금 뒤에만 열려요.', 'Photos are stored only in this device\'s IndexedDB and opened only after your PIN lock.'],
   v_risky_t: ['위험 시간대 알림', 'Risky-hour alerts'],
   v_risky_d: ['가장 연락하고 싶어지는 시간에 조용히 챙겨드려요. 알림에는 상대방 이름이 절대 표시되지 않아요.', 'A quiet nudge at the hour you\'re most likely to waver. Their name is never shown.'],
   v_risky_label: ['위험 시간대', 'Risky hour'],
   v_risky_toggle: ['알림 켜기', 'Enable reminder'],
-  v_risky_note: ['브라우저 푸시 알림은 배포 버전에서 연결돼요. 지금은 설정값만 저장돼요.', 'Browser push notifications ship with the release build. For now the setting is saved.'],
+  v_risky_note: ['앱을 열 때 위험 시간대가 되면 이 화면에 안내를 띄워드려요. (백그라운드 푸시 알림은 보내지 않아요.)', 'When you open the app during your risky hour, we show a reminder here. (No background push notifications are sent.)'],
   v_theme_t: ['테마 · 위젯 커스텀', 'Theme & widget custom'],
   v_theme_d: ['기분에 따라 화면 팔레트를 바꿔요. Rose · Dusk · Sage · Midnight.', 'Change the palette with your mood. Rose · Dusk · Sage · Midnight.'],
   v_theme_rose: ['Rose', 'Rose'],
@@ -1319,7 +1457,7 @@ const TXT = {
   pin_clear: ['지우기', 'Del'],
   pin_forgot: ['PIN 잠금 끄기 (데모)', 'Turn PIN off (demo)'],
   pin_setup_t: ['PIN 4자리 설정', 'Set a 4-digit PIN'],
-  pin_setup_s: ['숫자 4자리를 입력해 주세요. 기기 잠금과는 별개로 노톡 일기에만 적용돼요.', 'Choose four digits. This locks your NoTalk journal only, not your device.'],
+  pin_setup_s: ['숫자 4자리를 입력해 주세요. 기기 잠금과는 별개로 NoTalk 일기에만 적용돼요.', 'Choose four digits. This locks your NoTalk journal only, not your device.'],
   pin_new_label: ['새 PIN (숫자 4자리)', 'New PIN (4 digits)'],
 
   /* ---- mypage ---- */
@@ -1330,7 +1468,7 @@ const TXT = {
   my_guest_cta: ['회원가입하고 기록 이어가기', 'Sign up & keep my records'],
   my_plan_eyebrow: ['CURRENT PLAN', 'CURRENT PLAN'],
   my_plan_free: ['무료 플랜', 'Free plan'],
-  my_plan_pro: ['노톡 Pro', 'NoTalk Pro'],
+  my_plan_pro: ['NoTalk Pro', 'NoTalk Pro'],
   my_plan_free_d: ['스트릭·SOS·가짜톡 하루 {limit}통·감정 체크인·일기는 무료로 쓸 수 있어요.', 'Streak, SOS, {limit} fake chats a day, check-ins and journal are free.'],
   my_plan_pro_d: ['무제한 가짜톡·PIN 잠금·사진 금고·위험 시간대 알림·테마 커스텀을 모두 써요.', 'Unlimited fake chats, PIN lock, photo vault, risky-hour alerts and all themes.'],
   my_upgrade: ['Pro로 업그레이드', 'Upgrade to Pro'],
@@ -1351,7 +1489,7 @@ const TXT = {
   my_delete_guest_d: ['게스트로 만든 기록을 이 브라우저에서 삭제해요.', 'Remove everything you created as a guest from this browser.'],
   my_admin_entry_t: ['관리자 모드', 'Admin mode'],
   my_admin_entry_d: ['회원 목록 · Pro 부여 · 페이월 한도 · 샘플 데이터', 'Members · grant Pro · paywall limit · sample data'],
-  my_version: ['노톡 v0.1 시안 · 미리보기용 · GitHub 미배포', 'NoTalk v0.1 preview · not deployed to GitHub'],
+  my_version: ['NoTalk v0.6 미리보기 · GitHub 미배포', 'NoTalk v0.6 preview · not deployed to GitHub'],
   cp_title: ['비밀번호 변경', 'Change password'],
   cp_current: ['현재 비밀번호', 'Current password'],
   cp_new: ['새 비밀번호', 'New password'],
@@ -1402,13 +1540,13 @@ const TXT = {
   ad_confirm_all_btn: ['전체 삭제하기', 'Delete everything'],
 
   /* ---- paywall ---- */
-  pw_title: ['노톡 Pro', 'NoTalk Pro'],
+  pw_title: ['NoTalk Pro', 'NoTalk Pro'],
   pw_sub: ['가짜 톡 무제한, PIN 잠금, 사진 금고, 위험 시간대 알림, 테마까지.', 'Unlimited fake chats, PIN lock, photo vault, risky-hour alerts and themes.'],
   pw_f1: ['가짜 톡방 무제한 — 하루 한도 없이', 'Unlimited fake chats — no daily limit'],
   pw_f2: ['PIN 4자리 잠금 · 사진 비밀 보관', '4-digit PIN lock · private photo vault'],
   pw_f3: ['위험 시간대 알림 · 테마/위젯 커스텀', 'Risky-hour alerts · themes & widgets'],
   pw_f4: ['SOS·스트릭·체크인·일기는 원래 무료', 'SOS, streak, check-ins & journal stay free'],
-  pw_plan_kr_l: ['노톡 Pro 월간', 'NoTalk Pro Monthly'],
+  pw_plan_kr_l: ['NoTalk Pro 월간', 'NoTalk Pro Monthly'],
   pw_plan_kr_s: ['매월 자동 결제 · 언제든 해지', 'Billed monthly · cancel anytime'],
   pw_plan_w_l: ['주간 요금제', 'Weekly'],
   pw_plan_w_s: ['짧게 집중하고 싶을 때', 'For the hardest couple of weeks'],
@@ -1426,8 +1564,8 @@ const TXT = {
   /* ---- terms / privacy ---- */
   terms_title: ['이용약관', 'Terms of Service'],
   privacy_title: ['개인정보처리방침', 'Privacy Policy'],
-  terms_kicker: ['약관 전문 (v0.1 데모)', 'Full text (v0.1 demo)'],
-  privacy_kicker: ['개인정보 처리 안내 (v0.1 데모)', 'How your data is handled (v0.1 demo)'],
+  terms_kicker: ['약관 전문 (v0.6 데모)', 'Full text (v0.6 demo)'],
+  privacy_kicker: ['개인정보 처리 안내 (v0.6 데모)', 'How your data is handled (v0.6 demo)'],
   terms_agree_close: ['확인했어요', 'Got it'],
 
   /* ---- misc ---- */
@@ -1443,21 +1581,277 @@ const TXT = {
   btn_login_short: ['로그인', 'Log in'],
 };
 
+/* ---------- v0.6 strings: contact log, triggers, SOS cards/voice, photo vault, burn, backup ---------- */
+Object.assign(TXT, {
+  /* reached-out log */
+  reached_title: ['상대 연락 기록', 'Times they reached out'],
+  reached_sub: ['그 사람에게 연락이 온 날을 기록해 두면 요일·시간대 패턴이 보여요. 노컨택 일수는 그대로 유지돼요.', 'Log when they reach out to see the day-and-time pattern. Your no-contact streak stays untouched.'],
+  reached_btn: ['그 사람에게 연락 왔어요', 'They reached out'],
+  reached_empty: ['아직 기록한 연락이 없어요.', 'No contact from them logged yet.'],
+  reached_count: ['{n}번 기록함', '{n} logged'],
+  reached_top_weekday: ['가장 많은 요일 · {d}', 'Most common day · {d}'],
+  reached_top_band: ['가장 많은 시간대 · {b}', 'Most common time · {b}'],
+  reached_weekday_chart_label: ['요일별 횟수', 'By weekday'],
+  reached_recent: ['최근 기록', 'Recent'],
+  reached_modal_title: ['그 사람에게 연락이 왔어요', 'They reached out'],
+  reached_modal_sub: ['날짜와 시간, 짧은 메모를 남겨두세요. 노컨택 일수는 초기화되지 않아요.', 'Note the date, time and a short memo. Your no-contact streak will not be reset.'],
+  reached_date_label: ['날짜 · 시간', 'Date & time'],
+  reached_note_label: ['짧은 메모 (선택)', 'Short note (optional)'],
+  reached_note_ph: ['예: 생일 축하한다고 연락옴', 'e.g. Texted happy birthday'],
+  reached_saved: ['연락 받은 기록을 저장했어요.', 'Logged their message.'],
+  reached_deleted: ['기록을 삭제했어요.', 'Entry deleted.'],
+  reached_empty_note: ['메모 없음', 'No note'],
+  ev_reached: ['상대에게 연락이 왔어요', 'They reached out'],
+  err_reached_req: ['날짜와 시간을 입력해 주세요.', 'Please pick a date and time.'],
+  band_late: ['심야 0–6시', 'Late night 0–6'],
+  band_morning: ['오전 6–12시', 'Morning 6–12'],
+  band_afternoon: ['오후 12–18시', 'Afternoon 12–18'],
+  band_evening: ['저녁 18–24시', 'Evening 18–24'],
+
+  /* urge trigger tags */
+  trig_title: ['유혹 계기 (선택)', 'What set off the urge? (optional)'],
+  trig_sub: ['가장 많이 흔들리는 계기를 골라 주세요.', 'Pick the ones that shook you most.'],
+  trig_night: ['밤', 'Late night'],
+  trig_alcohol: ['술', 'Alcohol'],
+  trig_lonely: ['외로움', 'Loneliness'],
+  trig_sns: ['SNS', 'Social media'],
+  trig_anniversary: ['기념일', 'Anniversary'],
+  trig_bored: ['심심함', 'Boredom'],
+  trig_stress: ['스트레스', 'Stress'],
+  trig_memory: ['추억 회상', 'Memories'],
+  trigger_top_title: ['흔들리는 계기 Top 3', 'Top 3 triggers'],
+  trigger_top_empty: ['계기를 기록하면 가장 자주 흔들리는 순간을 Top 3로 보여드려요.', 'Log what set off the urge and your top 3 triggers will show up here.'],
+  trigger_top_count: ['{n}회', '{n}×'],
+  trigger_top_note: ['“연락 끊었어요”와 충동 체크인에서 모은 기록이에요.', 'Based on your “I broke no contact” and urge check-ins.'],
+  reset_trig_title: ['무엇이 계기가 되었나요? (선택)', 'What set it off? (optional)'],
+
+  /* SOS quote cards + voice notes */
+  sos_quote_title: ['지금 나에게 필요한 한마디', 'A word for right now'],
+  sos_next_card: ['다음 카드', 'Next card'],
+  sos_myline_title: ['나를 위한 한마디', 'A line for myself'],
+  sos_myline_ph: ['정신이 맑을 때의 나에게 한마디 적어두세요', 'Write a line from your clearest self'],
+  sos_myline_add: ['추가', 'Add'],
+  sos_myline_added: ['나를 위한 한마디를 추가했어요.', 'Added your line.'],
+  sos_myline_deleted: ['한마디를 삭제했어요.', 'Line deleted.'],
+  sos_myline_own: ['내가 쓴 문구', 'My line'],
+  sos_quote_count: ['{i} / {n}', '{i} / {n}'],
+  voice_title: ['내게 남기는 목소리 메모', 'A voice note to myself'],
+  voice_sub: ['마음이 차분할 때의 내 목소리로 30~60초 남겨두세요. SOS에서 바로 재생할 수 있어요.', 'Record 30–60 seconds in your own calm voice. Play it right here when the urge hits.'],
+  voice_rec: ['녹음 시작', 'Start recording'],
+  voice_stop: ['녹음 중지', 'Stop recording'],
+  voice_recording: ['녹음 중… {t}s (최대 60초)', 'Recording… {t}s (max 60s)'],
+  voice_save: ['저장', 'Save'],
+  voice_discard: ['취소', 'Discard'],
+  voice_saved: ['목소리 메모를 저장했어요.', 'Voice note saved.'],
+  voice_deleted: ['목소리 메모를 삭제했어요.', 'Voice note deleted.'],
+  voice_empty: ['아직 저장한 목소리 메모가 없어요.', 'No voice notes saved yet.'],
+  voice_unsupported: ['이 브라우저에서는 녹음을 지원하지 않아요. 크롬·사파리 최신 버전에서 이용해 주세요.', 'Recording is not supported in this browser. Please use an up-to-date Chrome or Safari.'],
+  voice_denied: ['마이크 권한이 필요해요. 브라우저 주소창의 마이크 권한을 허용해 주세요.', 'Microphone permission is needed. Allow the microphone in your browser settings.'],
+  voice_error: ['녹음을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not start recording. Please try again.'],
+  voice_min_hint: ['30~60초를 권장해요. 최대 60초까지 녹음됩니다.', '30–60 seconds recommended. Up to 60 seconds.'],
+  voice_play: ['재생', 'Play'],
+  voice_pause: ['일시정지', 'Pause'],
+  voice_del: ['삭제', 'Delete'],
+  voice_sec: ['{s}초', '{s}s'],
+  voice_pending: ['방금 녹음한 메모 ({s}초)', 'Just recorded ({s}s)'],
+  voice_too_short: ['녹음이 너무 짧아요. 다시 녹음해 주세요.', 'That was too short. Please record again.'],
+
+  /* photo vault */
+  vault_grid_empty: ['아직 저장한 사진이 없어요. 기억하고 싶지 않은 사진을 추가해 보세요.', 'No photos saved yet. Add a photo you would rather not keep around.'],
+  vault_add: ['사진 추가', 'Add photo'],
+  vault_added: ['사진을 비밀 금고에 저장했어요.', 'Photo saved to your private vault.'],
+  vault_deleted: ['사진을 삭제했어요.', 'Photo deleted.'],
+  vault_count: ['{n}장 저장됨 · 최대 1280px JPEG로 이 기기에만 저장돼요', '{n} saved · stored on this device only as JPEG up to 1280px'],
+  vault_pin_hint: ['PIN을 설정하면 일기와 함께 사진 금고도 잠겨요.', 'Set a PIN to lock your photo vault along with your journal.'],
+  vault_pin_cta: ['PIN 설정하기', 'Set PIN'],
+  vault_bad_file: ['이미지 파일만 추가할 수 있어요.', 'Only image files can be added.'],
+  vault_size_err: ['사진을 처리하지 못했어요. 다른 사진으로 시도해 주세요.', 'Could not process that photo. Please try another one.'],
+  vault_view_title: ['비밀 금고 사진', 'Private vault photo'],
+
+  /* burn + backup + drafts + risky notice */
+  chat_clear_title: ['대화를 모두 태울까요?', 'Burn this chat?'],
+  chat_clear_body: ['이 대화창의 메시지가 전부 불꽃과 재가 되어 사라져요. 되돌릴 수 없어요.', 'All messages in this chat will burn away to ash. This cannot be undone.'],
+  chat_burn_btn: ['태우기', 'Burn'],
+  chat_burning: ['대화를 태우는 중…', 'Burning the chat…'],
+  chat_burned: ['대화를 태워 보냈어요.', 'Chat burned away.'],
+  backup_title_never: ['아직 백업한 적이 없어요', 'You have not backed up yet'],
+  backup_title_days: ['마지막 백업 후 {n}일 지났어요', '{n} days since your last backup'],
+  backup_desc: ['기기나 브라우저를 바꾸면 기록이 자동으로 옮겨지지 않아요. JSON 파일로 한 번에 백업해 두세요.', 'Records do not move to a new device or browser on their own. Back them up in one JSON file.'],
+  backup_btn: ['지금 백업하기', 'Back up now'],
+  backup_snooze: ['이번 주는 괜찮아요', 'Not this week'],
+  backup_last: ['마지막 백업: {date}', 'Last backup: {date}'],
+  backup_last_none: ['아직 백업 기록이 없어요', 'No backup yet'],
+  backup_snoozed: ['이번 주는 백업 알림을 숨길게요.', 'Backup reminder hidden for this week.'],
+  my_export_d: ['스트릭·가짜 톡·일기·체크인·연락 기록·계기·Pro 상태를 파일 하나로 백업해요. (사진·목소리 메모는 기기에만 저장)', 'Back up streak, chats, journal, check-ins, contact log, triggers and Pro status in one file. (Photos and voice notes stay on this device)'],
+  draft_hint: ['작성 중인 글은 이 기기에 임시저장돼요.', 'Drafts are saved automatically on this device.'],
+  risky_notice_title: ['지금이 위험 시간대예요', 'It is your risky hour'],
+  risky_notice_sub: ['연락하고 싶은 마음이 올라올 시간이에요. 10분만 같이 버텨요.', 'The urge likes to show up around now. Let us hold 10 minutes together.'],
+  risky_notice_btn: ['SOS 열기', 'Open SOS'],
+});
+
+/* Urge trigger tags (keys map to TXT 'trig_<key>') */
+const TRIGGERS = ['night', 'alcohol', 'lonely', 'sns', 'anniversary', 'bored', 'stress', 'memory'];
+function triggerLabel(k) { return t('trig_' + k); }
+function timeBandKey(dt) {
+  const h = dt.getHours();
+  if (h < 6) return 'late';
+  if (h < 12) return 'morning';
+  if (h < 18) return 'afternoon';
+  return 'evening';
+}
+function weekdayName(dt) {
+  try { return new Intl.DateTimeFormat(LOCALES[ui.lang], { weekday: 'long' }).format(dt); }
+  catch (e) { return ''; }
+}
+function weekdayShort(dt) {
+  try { return new Intl.DateTimeFormat(LOCALES[ui.lang], { weekday: 'narrow' }).format(dt); }
+  catch (e) { return ''; }
+}
+
+/* Offline SOS crisis / encouragement card pool — 60 phrases in Korean and English */
+const SOS_CARDS = {
+  ko: [
+    '지금 이 순간의 감정은 영원하지 않아요. 파도처럼 지나갑니다.',
+    '연락하고 싶은 마음은 자연스러운 감정이에요. 눌러도 괜찮아요.',
+    '지금 보내는 한 통이 그동안 버틴 시간을 되돌리지는 않아요.',
+    '10분만 버텨보세요. 이 파도 하나만 넘기면 돼요.',
+    '당신의 평온은 그 사람의 답장보다 소중해요.',
+    '오늘 버틴 건 어제보다 더 단단한 내일을 위한 거예요.',
+    '연락하지 않는 건 미련이 없어서가 아니라, 나를 지키는 일이에요.',
+    '그 사람의 침묵이 당신의 가치를 정하지 않아요.',
+    '하고 싶은 말은 가짜 톡방에 다 쏟아내고 자요.',
+    '지금 느끼는 아픔은 진짜고, 그 아픔도 반드시 줄어들어요.',
+    '다시 연락해도 달라지는 건 없어요. 채팅창만 다시 흔들릴 뿐이에요.',
+    '나는 이제 평온한 밤이 더 좋아요. 그 마음을 기억해요.',
+    '숨을 길게 내쉬어 보세요. 어깨의 힘을 빼요.',
+    '당신은 혼자가 아니에요. 이 순간에도 여기서 함께 버텨요.',
+    '한 번 버틴 밤은 다음 밤을 조금 더 쉽게 만들어요.',
+    '연락하고 싶다는 건 그리움일 수도, 습관일 수도 있어요.',
+    '지금의 나를 가장 아껴줄 사람은 나 자신이에요.',
+    '그 사람에게 보내고 싶은 말은 천천히, 여기에만 남겨두세요.',
+    '멈추는 용기도 연락하는 용기만큼 대단해요.',
+    '오늘의 결정은 내일의 나를 위해 내리는 거예요.',
+    '당신이 잃은 게 아니라, 다시 찾은 평온을 기억해요.',
+    '슬픔도 지나가요. 그 사실만은 꼭 기억해요.',
+    '지금의 충동은 몇 분 뒤면 조금 가라앉아 있어요.',
+    '나는 그 사람보다 소중한 사람이에요.',
+    '연락이 끊긴 시간만큼 나도 조금씩 나아지고 있어요.',
+    '오늘은 연락하지 않은 나를 칭찬해 주세요.',
+    '그 사람이 내 마음을 안다고 해서 달라지지는 않아요.',
+    '다시 그 관계로 돌아가도 같은 자리에서 아프게 돼요.',
+    '이런 밤이 몇 번 더 오겠지만, 그때마다 이겨낼 수 있어요.',
+    '물 한 잔 마시고, 창문을 열어 신선한 공기를 마셔봐요.',
+    '당신의 하루는 그 사람 없이도 충분히 잘 흘러가요.',
+    '연락을 참은 게 아니라, 나를 선택한 거예요.',
+    '지금의 나는 그때의 나보다 더 강해요.',
+    '한 통의 문자로 무너질 만큼 약하지 않아요.',
+    '그리움은 사랑이 아직 남았다는 증거가 아니에요.',
+    '지금 느끼는 감정을 끝까지 견딜 필요는 없어요. 흘러가게 두면 돼요.',
+    '내일 아침의 나는 오늘 밤의 선택을 고마워할 거예요.',
+    '그 사람 없이도 웃을 수 있는 날이 다시 찾아와요.',
+    '다른 사람에게 기대지 않아도 스스로를 안아줄 수 있어요.',
+    '오늘을 버틴 것만으로도 이미 충분히 잘하고 있어요.',
+    '습관적으로 손이 가더라도, 한 번만 더 참아봐요.',
+    '내 마음의 주인은 나예요.',
+    '지금의 이 감정이 내 전부는 아니에요.',
+    '그 사람과의 추억보다, 앞으로의 내 날들이 더 길어요.',
+    '잠깐만 눈을 감고 호흡에 집중해 보세요.',
+    '찬물로 세수해도 좋고, 산책을 해도 좋아요. 뭐든 몸을 움직여 보세요.',
+    '누군가에게 답장을 받기 위해 기다릴 필요가 없어요.',
+    '당신은 사랑받을 자격이 있고, 지금은 나를 먼저 사랑할 때예요.',
+    '이 밤을 지나면 아침이 와요.',
+    '버티는 동안 나는 조금씩 자유로워지고 있어요.',
+    '그 사람의 빈자리는 다른 것으로 채우는 게 아니라, 나로 채우는 거예요.',
+    '한 번의 실수가 전부를 되돌리지는 않아요. 다시 시작하면 돼요.',
+    '지금의 충동을 기록만 해도 절반은 이긴 거예요.',
+    '친구에게 연락해도 좋아요. 단, 그 사람에게만은 안 돼요.',
+    '내가 버틸 이유를 천천히 되뇌어 보세요.',
+    '당신의 평화는 협상 대상이 아니에요.',
+    '연락하지 않은 오늘의 나를 응원해요.',
+    '그 사람은 내 인생의 전부가 아니었어요.',
+    '조금만 더 기대어도 괜찮아요. 그리고 다시 일어나면 돼요.',
+    '내일의 나에게 부끄럽지 않은 선택을 하고 있어요.',
+  ],
+  en: [
+    'This feeling right now is not forever. It passes like a wave.',
+    'Wanting to text them is natural. You do not have to press send.',
+    'One message now will not undo the time you have held on.',
+    'Hold on for just 10 minutes. Let this one wave pass.',
+    'Your peace matters more than their reply.',
+    'Holding on today builds a stronger tomorrow.',
+    'Not texting is not about having no feelings — it is about protecting yourself.',
+    'Their silence does not decide your worth.',
+    'Pour whatever you want to say into the fake chat, then rest.',
+    'What you feel now is real — and it will get smaller.',
+    'Texting them again will not change anything. It only shakes the chat window.',
+    'I like my quiet nights now. Remember that.',
+    'Take a long breath out. Let your shoulders drop.',
+    'You are not alone. Right now, you are holding on with company.',
+    'One night held makes the next one a little easier.',
+    'The urge to text can be missing them — or just habit.',
+    'The person who should look after you most right now is you.',
+    'If you want to tell them something, leave it here — slowly.',
+    'The courage to stop is as big as the courage to reach out.',
+    'Today’s choice is for tomorrow’s you.',
+    'You did not lose them — you found your calm back.',
+    'Sadness passes too. Hold on to that fact.',
+    'This urge will be a little quieter in a few minutes.',
+    'I matter more than they do.',
+    'Every day without contact, I heal a little more.',
+    'Praise yourself today for not texting.',
+    'Even if they knew how you feel, nothing would change.',
+    'Going back would only hurt in the same place again.',
+    'Nights like this may come again — and you will get through them too.',
+    'Have a glass of water and open a window for some fresh air.',
+    'Your day goes on just fine without them.',
+    'You did not hold back a text — you chose yourself.',
+    'The me of now is stronger than the me of back then.',
+    'You are not weak enough to fall apart over one message.',
+    'Missing them does not mean love is still there.',
+    'You do not have to fight this feeling to the end. Let it flow past.',
+    'Tomorrow morning’s you will thank tonight’s you.',
+    'Days of smiling without them will come again.',
+    'You can hold yourself without leaning on someone else.',
+    'Getting through today is already more than enough.',
+    'Even if your hand reaches for your phone out of habit, wait one more minute.',
+    'You own your heart.',
+    'This feeling is not all of who you are.',
+    'My days ahead are longer than my memories with them.',
+    'Close your eyes for a moment and focus on your breath.',
+    'Splash cold water on your face or go for a walk — just move your body.',
+    'You do not need to wait for someone’s reply.',
+    'You deserve to be loved — and right now, it is time to love yourself first.',
+    'Morning comes after this night.',
+    'Every minute I hold on, I get a little freer.',
+    'The space they left is not for someone else — it is for me.',
+    'One slip does not undo everything. Just start again.',
+    'Writing down today’s urge is already half the battle.',
+    'Text a friend instead — just not them.',
+    'Slowly repeat the reason you are holding on.',
+    'Your peace is not up for negotiation.',
+    'I am cheering for the me who did not text today.',
+    'They were never all of my life.',
+    'You can lean for a moment — then get back up.',
+    'You are making a choice tomorrow’s you will be proud of.',
+  ],
+};
+const SOS_CARD_COUNT = 60;
+
 const TERMS = {
   ko: [
-    ['제1조 (목적)', '본 약관은 노톡(NoTalk, 이하 "서비스")의 이용 조건과 절차를 정합니다. 노톡 v0.1은 미리보기 시안으로, 실제 결제·서버 전송 없이 이용자의 브라우저에서만 동작합니다.'],
-    ['제2조 (서비스 내용)', '노컨택 스트릭 카운터, 가짜 톡방(외부 전송 없음), 2AM SOS 호흡·타이머, 감정 체크인·일기와 Pro 잠금 기능(PIN, 사진 금고, 위험 시간대 알림, 테마)을 제공합니다. 본 서비스는 자기 관리를 돕는 도구이며 의료·심리 치료·상담을 대신하지 않습니다.'],
+    ['제1조 (목적)', '본 약관은 NoTalk(이하 "서비스")의 이용 조건과 절차를 정합니다. NoTalk v0.6은 미리보기 버전으로, 실제 결제·서버 전송 없이 이용자의 브라우저에서만 동작합니다.'],
+    ['제2조 (서비스 내용)', '노컨택 스트릭 카운터, 가짜 톡방(외부 전송 없음), SOS 호흡·타이머, 감정 체크인·일기와 Pro 잠금 기능(PIN, 사진 금고, 위험 시간대 안내, 테마)을 제공합니다. 본 서비스는 자기 관리를 돕는 도구이며 의료·심리 치료·상담을 대신하지 않습니다.'],
     ['제3조 (계정)', '회원은 이메일과 비밀번호로 가입하며, 계정 정보와 모든 기록은 이용자의 브라우저 저장소(localStorage)에만 보관됩니다. 비밀번호 분실 시 복구는 제공되지 않으며, 기기·브라우저를 바꾸면 데이터가 자동으로 이전되지 않습니다(마이페이지의 내보내기 기능으로 백업·복원 가능).'],
-    ['제4조 (요금과 결제)', 'Pro는 한국어 이용 시 월 4,900원, 영어 이용 시 주 $3.99 또는 연 $39.99로 안내되며, v0.1 시안에서는 실제 결제가 이루어지지 않습니다. Pro 해제·체험은 언제든 마이페이지와 관리자 모드에서 할 수 있습니다.'],
+    ['제4조 (요금과 결제)', 'Pro는 한국어 이용 시 월 4,900원, 영어 이용 시 주 $3.99 또는 연 $39.99로 안내되며, v0.6 미리보기에서는 실제 결제가 이루어지지 않습니다. Pro 해제·체험은 언제든 마이페이지와 관리자 모드에서 할 수 있습니다.'],
     ['제5조 (금지 행위)', '타인의 계정을 도용하거나 서비스를 불법·유해한 목적으로 이용해서는 안 됩니다.'],
     ['제6조 (책임의 한계)', '서비스는 위기 상황 대응이나 전문 상담을 대신하지 않습니다. 스스로를 해칠 생각이 들면 즉시 현지 응급번호(한국 119·112, 자살예방상담 109) 또는 신뢰할 수 있는 사람에게 연락하세요.'],
     ['제7조 (약관의 변경)', '시안 기간에는 기능과 약관이 예고 없이 바뀔 수 있으며, 변경 시 앱 안에서 안내합니다.'],
   ],
   en: [
-    ['1. Purpose', 'These terms govern your use of NoTalk ("the Service"). NoTalk v0.1 is a preview prototype that runs entirely in your browser, with no real payments and no server transmission.'],
-    ['2. What the Service does', 'It provides a no-contact streak counter, a fake chat that never sends, a 2AM SOS breathing and timer room, mood check-ins, a journal, and Pro locks (PIN, photo vault, risky-hour alerts, themes). NoTalk is a self-help tool and does not replace medical care, therapy or counseling.'],
+    ['1. Purpose', 'These terms govern your use of NoTalk ("the Service"). NoTalk v0.6 is a preview build that runs entirely in your browser, with no real payments and no server transmission.'],
+    ['2. What the Service does', 'It provides a no-contact streak counter, a fake chat that never sends, an SOS breathing and timer room, mood check-ins, a journal, and Pro locks (PIN, photo vault, risky-hour reminders, themes). NoTalk is a self-help tool and does not replace medical care, therapy or counseling.'],
     ['3. Accounts', 'You sign up with an email and password. Your account details and all records are stored only in your browser storage (localStorage). Password recovery is not provided; data does not move automatically between devices or browsers (use Export in My page to back up and restore).'],
-    ['4. Pricing', 'Pro is shown as ₩4,900 / month for Korean, or $3.99 / week or $39.99 / year for English. No real payment is processed in the v0.1 preview. Demo Pro can be turned on or off anytime in My page or Admin mode.'],
+    ['4. Pricing', 'Pro is shown as ₩4,900 / month for Korean, or $3.99 / week or $39.99 / year for English. No real payment is processed in the v0.6 preview. Demo Pro can be turned on or off anytime in My page or Admin mode.'],
     ['5. Acceptable use', 'Do not use another person\'s account or use the Service for unlawful or harmful purposes.'],
     ['6. Limits of liability', 'The Service is not crisis support or professional care. If you are thinking of hurting yourself, contact your local emergency number (Korea: 119 or 112, suicide prevention line 109) or someone you trust right away.'],
     ['7. Changes', 'Features and these terms may change during the preview period, and changes will be noted in the app.'],
@@ -1470,7 +1864,7 @@ const PRIVACY = {
     ['이용 목적', '계정별 기록 분리와 복원, 기기 안에서의 서비스 제공에만 이용합니다. 제3자에게 제공하거나 광고·분석 도구로 활용하지 않습니다.'],
     ['보관 및 파기', '회원 탈퇴 시 계정과 해당 계정의 모든 기록이 즉시 삭제됩니다. 브라우저 저장소를 지우거나 게스트 데이터를 삭제하면 모든 데이터가 사라집니다.'],
     ['이용자의 권리', '마이페이지에서 데이터 내보내기(JSON), 불러오기, 비밀번호 변경, 회원 탈퇴를 언제든 할 수 있습니다.'],
-    ['문의', 'v0.1 시안은 로컬 데모입니다. 정식 출시 시 개인정보 보호 책임자와 문의처를 이 문서에 안내합니다.'],
+    ['문의', 'v0.6 미리보기는 로컬 데모입니다. 정식 출시 시 개인정보 보호 책임자와 문의처를 이 문서에 안내합니다.'],
   ],
   en: [
     ['What we store', 'Email, nickname, optional marketing consent, and your service records (streak, fake chats, check-ins, journal, reasons and red flags, Pro status).'],
@@ -1478,7 +1872,7 @@ const PRIVACY = {
     ['How it is used', 'Only to keep records separate per account, restore them, and run the Service on your device. Nothing is shared with third parties or used for ads or analytics.'],
     ['Retention & deletion', 'When you delete your account, the account and all of its records are removed immediately. Clearing browser storage or deleting guest data removes everything.'],
     ['Your rights', 'You can export your data as JSON, import a backup, change your password, or delete your account at any time in My page.'],
-    ['Contact', 'The v0.1 preview is a local demo. A privacy contact and officer will be listed here for the public release.'],
+    ['Contact', 'The v0.6 preview is a local demo. A privacy contact and officer will be listed here for the public release.'],
   ]
 };
 
@@ -1606,6 +2000,9 @@ const ICONS = {
   alert: '<path d="M12 3 2.5 20h19z"/><path d="M12 9.5v5"/><circle cx="12" cy="17" r=".7" fill="currentColor"/>',
   sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
   heartpulse: '<path d="M12 20.5s-7-4.2-8.6-8.5C2 8.6 4.4 5.8 7.6 5.8c1.9 0 3.4 1 4.4 2.4 1-1.4 2.5-2.4 4.4-2.4 3.2 0 5.6 2.8 4.2 6.2-1.6 4.3-8.6 8.5-8.6 8.5z"/>',
+  flame: '<path d="M12 3c1 3.2 4.5 4.6 4.5 9a4.5 4.5 0 0 1-9 0c0-1.6.7-2.8 1.7-3.9.3 1.4 1 2.1 1.7 2.7.1-2.6.2-5.2 1.1-7.8z"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2.5"/>',
 };
 function ico(name, size) {
   const s = size || 20;
@@ -1635,8 +2032,15 @@ let ui = {
   range: '7', moodDraft: 0, urgeDraft: 2, noteDraft: '',
   journalUnlocked: false, pinInput: '', paywallPick: 'y', pendingImport: null,
   chatDraft: '',
+  sosCardIdx: 0, ciTriggers: [], modalTriggers: [],
+  burn: null, vaultPhoto: null,
 };
 const sos = { state: 'idle', elapsed: 0, paused: false, last: 0, phase: '', timerId: null };
+/* voice memo recorder state (in-memory; saved blobs go to IndexedDB) */
+const voiceRec = { state: 'idle', mediaRecorder: null, stream: null, chunks: [], startedAt: 0, timer: null, elapsed: 0, pendingBlob: null, pendingDur: 0, message: '', messageKind: '', playingId: null, audio: null };
+/* per-account media loaded from IndexedDB (photos + voice notes) */
+let mediaCache = { account: null, photos: [], voices: [], loaded: false };
+let mediaLoadSeq = 0;
 
 function isKo() { return ui.lang === 'ko'; }
 function accountKey() { return session ? (session.guest ? 'guest' : session.email) : null; }
@@ -1671,6 +2075,12 @@ function defaultData() {
     events: [],
     sosCount: 0,
     urgesBeaten: 0,
+    reachedOut: [],
+    triggerLog: [],
+    sosMyLines: [],
+    drafts: { chat: '', journal: '', checkinNote: '' },
+    lastBackupAt: null,
+    backupSnoozeAt: null,
   };
 }
 function normalizeData(d) {
@@ -1685,6 +2095,12 @@ function normalizeData(d) {
   if (!Array.isArray(out.checkins)) out.checkins = [];
   if (!Array.isArray(out.journal)) out.journal = [];
   if (!Array.isArray(out.events)) out.events = [];
+  if (!Array.isArray(out.reachedOut)) out.reachedOut = [];
+  if (!Array.isArray(out.triggerLog)) out.triggerLog = [];
+  if (!Array.isArray(out.sosMyLines)) out.sosMyLines = [];
+  out.drafts = Object.assign({ chat: '', journal: '', checkinNote: '' }, (d && d.drafts) || {});
+  if (typeof out.lastBackupAt !== 'string') out.lastBackupAt = null;
+  if (typeof out.backupSnoozeAt !== 'string') out.backupSnoozeAt = null;
   return out;
 }
 function loadUsers() { users = safeParse(loadLS(K.users), {}) || {}; }
@@ -1714,6 +2130,7 @@ function loadAccount() {
     saveData();
   }
   applyTheme();
+  loadMediaForAccount();
 }
 function applyTheme() {
   const tk = (data && data.themeKey) || 'rose';
@@ -1732,6 +2149,101 @@ function logEvent(type, extra) {
   data.events = data.events || [];
   data.events.unshift(Object.assign({ id: uid(), type: type, at: new Date().toISOString() }, extra || {}));
   if (data.events.length > 60) data.events.length = 60;
+}
+
+/* ---------- media storage (IndexedDB: photo vault + voice notes, kept separate per account) ---------- */
+const MEDIA_DB = 'notalk_media';
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error('no-idb')); return; }
+    let req;
+    try { req = indexedDB.open(MEDIA_DB, 1); } catch (e) { reject(e); return; }
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' }).createIndex('account', 'account', { unique: false });
+      if (!db.objectStoreNames.contains('voices')) db.createObjectStore('voices', { keyPath: 'id' }).createIndex('account', 'account', { unique: false });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error('idb-open-failed'));
+  });
+}
+function idbPut(store, rec) {
+  return idbOpen().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).put(rec);
+    tx.oncomplete = () => { db.close(); resolve(rec); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('idb-put-failed')); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('idb-put-aborted')); };
+  }));
+}
+function idbAll(store, account) {
+  return idbOpen().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readonly');
+    const idx = tx.objectStore(store).index('account');
+    const req = idx.getAll(account);
+    req.onsuccess = () => { db.close(); resolve(req.result || []); };
+    req.onerror = () => { db.close(); reject(req.error); };
+  }));
+}
+function idbDelete(store, id) {
+  return idbOpen().then((db) => new Promise((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(id);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error); };
+  }));
+}
+function idbClearAccount(account) {
+  if (!window.indexedDB || !account) return Promise.resolve();
+  return Promise.all(['photos', 'voices'].map((store) =>
+    idbAll(store, account).then((recs) => Promise.all(recs.map((r) => idbDelete(store, r.id).catch(() => {}))))
+  )).catch(() => {});
+}
+function idbMoveAccount(from, to) {
+  if (!window.indexedDB || !from || !to) return Promise.resolve();
+  return Promise.all(['photos', 'voices'].map((store) =>
+    idbAll(store, from).then((recs) => Promise.all(recs.map((r) => {
+      const copy = Object.assign({}, r, { account: to });
+      delete copy.url;
+      return idbPut(store, copy).then(() => idbDelete(store, r.id)).catch(() => {});
+    })))
+  )).catch(() => {});
+}
+function idbWipeAll() {
+  revokeMediaUrls();
+  mediaCache = { account: null, photos: [], voices: [], loaded: false };
+  mediaLoadSeq++;
+  if (!window.indexedDB) return;
+  try { indexedDB.deleteDatabase(MEDIA_DB); } catch (e) {}
+}
+function revokeMediaUrls() {
+  ['photos', 'voices'].forEach((k) => {
+    (mediaCache[k] || []).forEach((r) => { if (r.url) { try { URL.revokeObjectURL(r.url); } catch (e) {} } });
+  });
+}
+function loadMediaForAccount() {
+  const acc = accountKey();
+  const seq = ++mediaLoadSeq;
+  if (!window.indexedDB || !acc) { mediaCache = { account: acc, photos: [], voices: [], loaded: true }; return Promise.resolve(); }
+  return Promise.all([idbAll('photos', acc), idbAll('voices', acc)]).then((res) => {
+    if (seq !== mediaLoadSeq || acc !== accountKey()) return;
+    revokeMediaUrls();
+    const photos = (res[0] || []).sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    const voices = (res[1] || []).sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    photos.forEach((r) => { try { r.url = URL.createObjectURL(r.blob); } catch (e) {} });
+    voices.forEach((r) => { try { r.url = URL.createObjectURL(r.blob); } catch (e) {} });
+    mediaCache = { account: acc, photos: photos, voices: voices, loaded: true };
+    if (session && ui.modal === null && voiceRec.state === 'idle' && (ui.view === 'sos' || ui.view === 'journal')) render();
+  }).catch(() => {
+    if (seq === mediaLoadSeq) mediaCache = { account: acc, photos: [], voices: [], loaded: true };
+  });
+}
+function mediaInfo() {
+  return {
+    account: mediaCache.account,
+    photos: (mediaCache.photos || []).map((p) => ({ id: p.id, w: p.w, h: p.h, size: p.size, type: p.type, createdAt: p.createdAt, hasBlob: !!p.blob })),
+    voices: (mediaCache.voices || []).map((v) => ({ id: v.id, dur: v.dur, size: v.size, type: v.type, createdAt: v.createdAt, hasBlob: !!v.blob })),
+  };
 }
 
 /* ---------- toast ---------- */
@@ -1908,6 +2420,7 @@ async function doSignup() {
       g.plan = 'free';
       saveLS(K.data(email), JSON.stringify(g));
       removeLS(K.data('guest'));
+      idbMoveAccount('guest', email);
       carried = true;
     }
   }
@@ -1933,6 +2446,12 @@ function enterGuest() {
 function logout() {
   closeModal(true);
   clearSession();
+  if (voiceRec.state === 'recording') { try { stopVoiceRecord(); } catch (e) {} }
+  if (voiceRec.audio) { try { voiceRec.audio.pause(); } catch (e) {} voiceRec.audio = null; voiceRec.playingId = null; }
+  discardVoiceRecord(true);
+  revokeMediaUrls();
+  mediaCache = { account: null, photos: [], voices: [], loaded: false };
+  mediaLoadSeq++;
   session = null; data = null;
   ui.view = 'home'; ui.modal = null; ui.journalUnlocked = false; ui.authTab = 'login';
   stopSosTimer(); sos.state = 'idle'; sos.elapsed = 0;
@@ -1981,7 +2500,7 @@ Object.assign(TXT, {
   stage_6: ['한 달을 넘겼어요', 'ONE MONTH OF HEALING'],
   stage_7: ['두 달째, 단단해지는 중', 'TWO MONTHS OF HEALING'],
   stage_8: ['90일을 넘겼어요', '90 DAYS OF HEALING'],
-  chat_theme_notalk: ['노톡 와인', 'NoTalk Wine'],
+  chat_theme_notalk: ['NoTalk 와인', 'NoTalk Wine'],
   chat_privacy_line: ['메시지는 비공개예요 — 절대 전송되지 않아요', 'Messages stay private — never sent'],
   sos_method: ['4 · 6 호흡', '4 · 6 Breathing'],
   sos_method_sub: ['불안과 충동을 가라앉혀요', 'Calm the urge & anxiety'],
@@ -2096,7 +2615,7 @@ function renderShell() {
     '<div class="side-nav">' +
       TABS.map((tb) => {
         if (tb.k === 'sos') {
-          return '<button type="button" class="side-item side-sos ' + (ui.view === 'sos' ? 'on' : '') + '" onclick="go(\'sos\')"><span class="ico">' + ico('pulse', 20) + '</span>' + esc(t(tb.label)) + ' · 2AM</button>';
+          return '<button type="button" class="side-item side-sos ' + (ui.view === 'sos' ? 'on' : '') + '" onclick="go(\'sos\')"><span class="ico">' + ico('pulse', 20) + '</span>' + esc(t(tb.label)) + '</button>';
         }
         return '<button type="button" class="side-item ' + (ui.view === tb.k ? 'on' : '') + '" onclick="go(\'' + tb.k + '\')"><span class="ico">' + ico(tb.icon, 20) + '</span>' + esc(t(tb.label)) + '</button>';
       }).join('') +
@@ -2123,6 +2642,12 @@ function go(view) {
   if (view === 'journal') initJournalDraft();
   if (view !== 'journal') { ui.journalUnlocked = false; ui.pinInput = ''; }
   if (ui.view === 'sos' && view !== 'sos' && sos.state === 'active') { stopSosTimer(); sos.state = 'idle'; sos.elapsed = 0; }
+  if (view !== 'sos') {
+    if (voiceRec.state === 'recording') { try { stopVoiceRecord(); } catch (e) {} }
+    if (voiceRec.audio) { try { voiceRec.audio.pause(); } catch (e) {} voiceRec.audio = null; voiceRec.playingId = null; }
+    if (voiceRec.state === 'pending') discardVoiceRecord(true);
+  }
+  if (view !== 'chat' && ui.burn) ui.burn = null;
   ui.view = view;
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -2147,7 +2672,7 @@ function render() {
 
 /* ---------- home ---------- */
 function evRow(ev) {
-  const icons = { start: 'pulse', reset: 'heartpulse', sos: 'shield', checkin: 'heart', chat: 'chat', pro: 'crown', pin: 'lock', journal: 'book', import: 'up', sample: 'sparkle', reset_data: 'trash', pw: 'key' };
+  const icons = { start: 'pulse', reset: 'heartpulse', sos: 'shield', checkin: 'heart', chat: 'chat', pro: 'crown', pin: 'lock', journal: 'book', import: 'up', sample: 'sparkle', reset_data: 'trash', pw: 'key', reached: 'heartpulse' };
   let sub = '';
   if (ev.type === 'checkin' && ev.meta) sub = t('ev_mood_suffix', { m: ev.meta });
   return '<div class="record"><div class="rec-ico">' + ico(icons[ev.type] || 'clock', 16) + '</div>' +
@@ -2224,6 +2749,157 @@ function stageKey(elapsedDays) {
   if (elapsedDays < 60) return 'stage_6';
   if (elapsedDays < 90) return 'stage_7';
   return 'stage_8';
+}
+
+/* ---------- v0.6 home helpers: reached-out log, trigger top 3, backup banner, risky-hour notice ---------- */
+function reachedStats() {
+  const list = (data && Array.isArray(data.reachedOut)) ? data.reachedOut : [];
+  const wdCounts = [0, 0, 0, 0, 0, 0, 0];
+  const bandCounts = { late: 0, morning: 0, afternoon: 0, evening: 0 };
+  list.forEach((r) => {
+    const dt = new Date(r.at);
+    if (isNaN(dt.getTime())) return;
+    wdCounts[dt.getDay()]++;
+    bandCounts[timeBandKey(dt)]++;
+  });
+  let topWd = -1, topWdN = 0;
+  wdCounts.forEach((n, i) => { if (n > topWdN) { topWdN = n; topWd = i; } });
+  let topBand = '', topBandN = 0;
+  ['late', 'morning', 'afternoon', 'evening'].forEach((b) => { if (bandCounts[b] > topBandN) { topBandN = bandCounts[b]; topBand = b; } });
+  return { list: list, total: list.length, wdCounts: wdCounts, bandCounts: bandCounts, topWd: topWd, topWdN: topWdN, topBand: topBand, topBandN: topBandN };
+}
+function refWeekday(i) { return new Date(2024, 0, 7 + i); } // 2024-01-07 is a Sunday
+function reachedCardHtml() {
+  const st = reachedStats();
+  let body = '';
+  if (!st.total) {
+    body = '<div class="empty reached-empty"><div class="e-ico">' + ico('heartpulse', 20) + '</div>' + esc(t('reached_empty')) + '</div>';
+  } else {
+    const maxN = Math.max(1, Math.max.apply(null, st.wdCounts));
+    const bars = st.wdCounts.map((n, i) => {
+      const h = n ? Math.max(12, Math.round((n / maxN) * 46)) : 4;
+      return '<div class="reached-col" title="' + esc(weekdayName(refWeekday(i)) + ' ' + n) + '"><div class="reached-bar ' + (n ? '' : 'ghost') + '" style="height:' + h + 'px"></div><div class="reached-x">' + esc(weekdayShort(refWeekday(i))) + '</div></div>';
+    }).join('');
+    const sorted = st.list.slice().sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const rows = sorted.slice(0, 4).map((r) => {
+      const dt = new Date(r.at);
+      const band = timeBandKey(dt);
+      return '<div class="reached-row"><div class="rr-when"><b>' + esc(weekdayName(dt)) + '</b><span>' + esc(fmtDate(r.at, { month: 'short', day: 'numeric' }) + ' ' + fmtTime(r.at) + ' · ' + t('band_' + band)) + '</span></div>' +
+        '<div class="rr-note">' + esc(r.note || t('reached_empty_note')) + '</div>' +
+        '<button type="button" class="rr-del" id="roDel-' + esc(r.id) + '" aria-label="' + esc(t('delete')) + '" onclick="deleteReachedOut(\'' + esc(r.id) + '\')">' + ico('trash', 14) + '</button></div>';
+    }).join('');
+    body = '<div class="reached-summary" id="reachedSummary">' +
+        '<span class="pill pill-accent">' + esc(t('reached_count', { n: st.total })) + '</span>' +
+        '<span class="pill">' + esc(t('reached_top_weekday', { d: weekdayName(refWeekday(st.topWd)) })) + '</span>' +
+        '<span class="pill">' + esc(t('reached_top_band', { b: t('band_' + st.topBand) })) + '</span></div>' +
+      '<div class="reached-chart" aria-label="' + esc(t('reached_weekday_chart_label')) + '">' + bars + '</div>' +
+      '<div class="reached-list">' + rows + '</div>';
+  }
+  return '<div class="card reached-card" id="reachedCard">' +
+    '<div class="section-head" style="margin-bottom:6px"><div><h3 class="section-title">' + ico('heartpulse', 17) + esc(t('reached_title')) + '</h3>' +
+      '<p class="hint" style="margin:5px 0 0">' + esc(t('reached_sub')) + '</p></div></div>' +
+    '<button type="button" class="btn btn-soft btn-block" id="btnReachedOut" onclick="openModal(\'reachedOut\')">' + ico('heartpulse', 16) + esc(t('reached_btn')) + '</button>' +
+    body + '</div>';
+}
+function saveReachedOut() {
+  const inp = document.getElementById('roDate');
+  if (!inp || !inp.value) return modalErr(t('err_reached_req'));
+  const dt = new Date(inp.value);
+  if (isNaN(dt.getTime())) return modalErr(t('err_reached_req'));
+  const noteEl = document.getElementById('roNote');
+  const note = (noteEl && noteEl.value || '').trim().slice(0, 80);
+  data.reachedOut = Array.isArray(data.reachedOut) ? data.reachedOut : [];
+  data.reachedOut.unshift({ id: uid(), at: dt.toISOString(), note: note });
+  logEvent('reached');
+  saveData();
+  closeModal();
+  render();
+  toast(t('reached_saved'));
+}
+function quickReachedDate(kind) {
+  const inp = document.getElementById('roDate');
+  if (!inp) return;
+  const d = new Date();
+  if (kind === 'yday') d.setDate(d.getDate() - 1);
+  inp.value = toLocalInput(d);
+  modalErr('');
+}
+function deleteReachedOut(id) {
+  data.reachedOut = (data.reachedOut || []).filter((x) => x.id !== id);
+  saveData();
+  render();
+  toast(t('reached_deleted'));
+}
+function triggerTop(n) {
+  const counts = {};
+  (data && data.triggerLog || []).forEach((e) => {
+    if (e && TRIGGERS.indexOf(e.tag) >= 0) counts[e.tag] = (counts[e.tag] || 0) + 1;
+  });
+  return Object.keys(counts).map((k) => ({ k: k, n: counts[k] }))
+    .sort((a, b) => (b.n - a.n) || (TRIGGERS.indexOf(a.k) - TRIGGERS.indexOf(b.k)))
+    .slice(0, n || 3);
+}
+function triggerTopHtml() {
+  const top = triggerTop(3);
+  let body = '';
+  if (!top.length) {
+    body = '<div class="hint trigger-empty" id="triggerTopEmpty">' + esc(t('trigger_top_empty')) + '</div>';
+  } else {
+    const maxN = Math.max(1, top[0].n);
+    body = '<div class="trigger-top-list" id="triggerTopList">' + top.map((it, i) =>
+      '<div class="tr-top-item"><span class="tr-rank">' + (i + 1) + '</span><span class="tr-name">' + esc(triggerLabel(it.k)) + '</span>' +
+      '<span class="tr-bar"><i style="width:' + Math.round((it.n / maxN) * 100) + '%"></i></span><b>' + esc(t('trigger_top_count', { n: it.n })) + '</b></div>').join('') + '</div>';
+  }
+  return '<div class="card trigger-card" id="triggerTopCard">' +
+    '<div class="section-head" style="margin-bottom:6px"><h3 class="section-title">' + ico('flame', 17) + esc(t('trigger_top_title')) + '</h3></div>' +
+    body + '<div class="hint" style="margin-top:10px">' + esc(t('trigger_top_note')) + '</div></div>';
+}
+function hasAnyRecords() {
+  if (!data) return false;
+  return ((data.checkins || []).length + (data.journal || []).length + (data.chats && data.chats.messages ? data.chats.messages.length : 0) +
+    (data.reasons || []).length + (data.redFlags || []).length + (data.reachedOut || []).length + (data.triggerLog || []).length) > 0;
+}
+function backupDueInfo() {
+  if (!hasAnyRecords()) return null;
+  const now = Date.now();
+  if (data.backupSnoozeAt && now - new Date(data.backupSnoozeAt).getTime() < 7 * DAY) return null;
+  if (data.lastBackupAt) {
+    const d = Math.floor((now - new Date(data.lastBackupAt).getTime()) / DAY);
+    if (d < 7) return null;
+    return { days: d };
+  }
+  return { days: null };
+}
+function backupBannerHtml() {
+  const b = backupDueInfo();
+  if (!b) return '';
+  const title = b.days === null ? t('backup_title_never') : t('backup_title_days', { n: b.days });
+  return '<div class="backup-banner" id="backupBanner" role="region">' +
+    '<span class="bb-ico">' + ico('down', 18) + '</span>' +
+    '<div class="bb-body"><div class="bb-t">' + esc(title) + '</div><div class="bb-d">' + esc(t('backup_desc')) + '</div>' +
+      '<div class="bb-actions"><button type="button" class="btn btn-primary btn-sm" id="btnBackupNow" onclick="exportData()">' + ico('down', 14) + esc(t('backup_btn')) + '</button>' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="btnBackupSnooze" onclick="snoozeBackup()">' + esc(t('backup_snooze')) + '</button></div></div></div>';
+}
+function snoozeBackup() {
+  if (!data) return;
+  data.backupSnoozeAt = new Date().toISOString();
+  saveData();
+  render();
+  toast(t('backup_snoozed'));
+}
+function riskyNoticeHtml() {
+  if (!isPro() || !data.riskyAlert) return '';
+  const parts = String(data.riskyTime || '23:00').split(':');
+  const riskMin = (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+  const now = new Date();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  let diff = Math.abs(nowMin - riskMin);
+  if (diff > 12 * 60) diff = 24 * 60 - diff;
+  if (diff > 60) return '';
+  return '<div class="risky-banner" id="riskyBanner" role="status">' +
+    '<span class="rb-ico">' + ico('bell', 18) + '</span>' +
+    '<div class="rb-body"><div class="rb-t">' + esc(t('risky_notice_title')) + '</div><div class="rb-d">' + esc(t('risky_notice_sub')) + '</div></div>' +
+    '<button type="button" class="btn btn-accent btn-sm" id="btnRiskySos" onclick="go(\'sos\')">' + esc(t('risky_notice_btn')) + '</button></div>';
 }
 
 function viewHome() {
@@ -2317,9 +2993,9 @@ function viewHome() {
   '</div>';
 
   return '<div class="view-head"><div><h1 class="view-title">' + esc(t('home_title')) + '</h1><p class="view-sub">' + esc(t('home_sub', { date: dateStr })) + '</p></div></div>' +
-    '<div class="stack">' + streakCard + stats +
+    '<div class="stack">' + backupBannerHtml() + riskyNoticeHtml() + streakCard + stats +
       '<div class="home-grid">' +
-        '<div class="stack">' + whyCard + '</div>' +
+        '<div class="stack">' + whyCard + reachedCardHtml() + triggerTopHtml() + '</div>' +
         '<div class="home-side">' + recent + '</div>' +
       '</div>' +
     '</div>';
@@ -2361,15 +3037,34 @@ function quickDate(kind) {
 function toLocalInput(d) {
   return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + 'T' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
 }
+function toggleModalTrigger(k) {
+  if (TRIGGERS.indexOf(k) < 0) return;
+  ui.modalTriggers = ui.modalTriggers || [];
+  const i = ui.modalTriggers.indexOf(k);
+  if (i >= 0) ui.modalTriggers.splice(i, 1); else ui.modalTriggers.push(k);
+  renderModal();
+}
 function confirmResetStreak() {
   const s = streakInfo();
   if (s) data.longestDays = Math.max(data.longestDays || 0, s.days);
-  data.lastContactAt = new Date().toISOString();
+  const nowIso = new Date().toISOString();
+  data.lastContactAt = nowIso;
+  const tags = (ui.modalTriggers || []).slice();
+  data.triggerLog = Array.isArray(data.triggerLog) ? data.triggerLog : [];
+  tags.forEach((tag, i) => data.triggerLog.push({ id: uid() + 'r' + i, at: nowIso, tag: tag, source: 'reset' }));
+  if (data.triggerLog.length > 300) data.triggerLog = data.triggerLog.slice(-300);
   logEvent('reset');
   saveData();
+  ui.modalTriggers = [];
   closeModal();
   render();
   toast(t('toast_reset_streak'));
+}
+function setDraft(k, v) {
+  if (!data) return;
+  data.drafts = Object.assign({ chat: '', journal: '', checkinNote: '' }, data.drafts || {});
+  data.drafts[k] = String(v == null ? '' : v);
+  saveData();
 }
 function saveReasons() {
   const r = (document.getElementById('mrReasons').value || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 20);
@@ -2423,16 +3118,26 @@ function sendChat() {
   const firstToday = count === 0;
   data.chats.messages.push({ id: uid(), side: 'me', text: text, at: new Date().toISOString() });
   data.chatUsage.count = count + 1;
+  data.drafts = Object.assign({ chat: '', journal: '', checkinNote: '' }, data.drafts || {});
+  data.drafts.chat = '';
   if (firstToday) logEvent('chat');
   saveData();
   render();
 }
 function clearChat() {
+  const msgs = (data.chats.messages || []).slice();
   data.chats.messages = [];
+  data.drafts = Object.assign({ chat: '', journal: '', checkinNote: '' }, data.drafts || {});
+  data.drafts.chat = '';
   saveData();
   closeModal();
+  ui.burn = msgs.length ? { messages: msgs, startedAt: Date.now() } : null;
   render();
-  toast(t('toast_chat_cleared'));
+  if (!msgs.length) { toast(t('toast_chat_cleared')); return; }
+  toast(t('chat_burned'));
+  setTimeout(() => {
+    if (ui.burn) { ui.burn = null; if (ui.view === 'chat') render(); }
+  }, 1250);
 }
 
 function viewChat() {
@@ -2456,8 +3161,24 @@ function viewChat() {
     (!pro && atLimit ? '<button type="button" class="link-btn" onclick="openModal(\'paywall\')">' + esc(t('chat_after_btn')) + '</button>' : '') +
   '</div>';
 
+  let burning = false;
   let msgsHtml = '';
-  if (!ch.messages.length) {
+  if (ui.burn && ui.burn.messages && ui.burn.messages.length) {
+    burning = true;
+    let embers = '';
+    for (let i = 0; i < 18; i++) {
+      const left = 6 + ((i * 37) % 88);
+      const delay = ((i % 6) * 0.11).toFixed(2);
+      const sz = 4 + (i % 3) * 2;
+      embers += '<i class="ember" style="left:' + left + '%;width:' + sz + 'px;height:' + sz + 'px;animation-delay:' + delay + 's"></i>';
+    }
+    msgsHtml = '<div class="chat-day">' + esc(t('chat_day_today')) + '</div>' +
+      ui.burn.messages.map((m) =>
+        '<div class="msg ' + (m.side === 'them' ? 'them' : 'me') + ' burn-msg"><div class="bubble">' + esc(m.text) + '</div>' +
+        '<div class="mtime">' + esc(fmtTime(m.at)) + '</div></div>').join('') +
+      '<div class="burn-overlay" id="burnOverlay" aria-hidden="true"><div class="burn-glow"></div>' + embers +
+        '<div class="burn-ash"></div><span class="burn-label">' + esc(t('chat_burning')) + '</span></div>';
+  } else if (!ch.messages.length) {
     msgsHtml = '<div class="chat-hint">' + esc(t('chat_hint_first')) + '</div>';
   } else {
     msgsHtml = '<div class="chat-day">' + esc(t('chat_day_today')) + '</div>' +
@@ -2466,6 +3187,7 @@ function viewChat() {
         '<div class="mtime">' + esc(fmtTime(m.at)) + '</div></div>').join('') +
       '<div class="chat-hint">' + esc(t('chat_hint_never')) + '</div>';
   }
+  const chatDraft = (data.drafts && data.drafts.chat) || '';
 
   const phone = '<div class="chatphone" data-chat="' + theme + '" id="chatPhone">' +
     '<div class="chat-head2">' +
@@ -2476,10 +3198,10 @@ function viewChat() {
       '<span class="cp-badge">' + ico('shield', 14) + esc(t('chat_privacy_line')) + '</span>' +
       '<button type="button" class="cp-trash" id="btnClearChatTop" aria-label="' + esc(t('chat_clear')) + '" onclick="openModal(\'confirmClearChat\')">' + ico('trash', 16) + '</button>' +
     '</div>' +
-    '<div class="chat-body" id="chatBody">' + msgsHtml + '</div>' +
+    '<div class="chat-body' + (burning ? ' burning' : '') + '" id="chatBody">' + msgsHtml + '</div>' +
     '<div class="chat-inputbar">' +
-      '<input id="chatInput" type="text" placeholder="' + esc(t('chat_ph')) + '" maxlength="500" autocomplete="off"' + (atLimit ? ' disabled' : '') + ' onkeydown="if(event.key===\'Enter\'){event.preventDefault(); sendChat();}">' +
-      '<button type="button" class="chat-send" id="chatSend" aria-label="' + esc(t('chat_send')) + '" onclick="sendChat()">' + ico('send', 18) + '</button>' +
+      '<input id="chatInput" type="text" placeholder="' + esc(t('chat_ph')) + '" maxlength="500" autocomplete="off" value="' + esc(chatDraft) + '"' + (atLimit || burning ? ' disabled' : '') + ' oninput="setDraft(\'chat\', this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault(); sendChat();}">' +
+      '<button type="button" class="chat-send" id="chatSend" aria-label="' + esc(t('chat_send')) + '" onclick="sendChat()"' + (burning ? ' disabled' : '') + '>' + ico('send', 18) + '</button>' +
     '</div>' +
   '</div>';
 
@@ -2496,7 +3218,8 @@ function viewChat() {
       phone +
       usageHtml +
       (atLimit ? '<div class="err-box show" style="margin:12px 0 0">' + esc(t('chat_limit_hit', { limit: limit })) + '</div>' : '') +
-      '<div class="chat-clear-row"><button type="button" class="btn btn-soft btn-sm" onclick="openModal(\'confirmClearChat\')">' + ico('trash', 14) + esc(t('chat_clear')) + '</button></div>' +
+      (chatDraft && !burning ? '<div class="hint draft-hint" id="chatDraftHint">' + ico('edit', 12) + esc(t('draft_hint')) + '</div>' : '') +
+      '<div class="chat-clear-row"><button type="button" class="btn btn-soft btn-sm" onclick="openModal(\'confirmClearChat\')">' + ico('flame', 14) + esc(t('chat_clear')) + '</button></div>' +
     '</div>' +
   '</div>';
 }
@@ -2590,6 +3313,214 @@ function flagsListHtml() {
   return '<ul>' + data.redFlags.slice(0, 8).map((r) => '<li>' + esc(r) + '</li>').join('') + '</ul>';
 }
 
+/* ---------- v0.6 SOS: 60+ crisis cards, my own line, voice memo (MediaRecorder + IndexedDB) ---------- */
+function sosCardPool() {
+  const lang = ui.lang === 'ko' ? 'ko' : 'en';
+  const own = (data && Array.isArray(data.sosMyLines)) ? data.sosMyLines : [];
+  const base = SOS_CARDS[lang] || SOS_CARDS.ko;
+  return own.map((txt, i) => ({ text: txt, own: true, idx: i }))
+    .concat(base.map((txt) => ({ text: txt, own: false, idx: -1 })));
+}
+function sosCardCurrent() {
+  const pool = sosCardPool();
+  if (!pool.length) return null;
+  const n = pool.length;
+  const i = ((ui.sosCardIdx % n) + n) % n;
+  return { item: pool[i], index: i, total: n };
+}
+function sosNextCard() {
+  ui.sosCardIdx = (ui.sosCardIdx || 0) + 1;
+  render();
+}
+function addSosMyLine() {
+  const inp = document.getElementById('sosMyLineInput');
+  const v = (inp && inp.value || '').trim().slice(0, 90);
+  if (!v) return;
+  data.sosMyLines = Array.isArray(data.sosMyLines) ? data.sosMyLines : [];
+  data.sosMyLines.unshift(v);
+  if (data.sosMyLines.length > 20) data.sosMyLines.length = 20;
+  saveData();
+  ui.sosCardIdx = 0;
+  render();
+  toast(t('sos_myline_added'));
+}
+function deleteSosMyLine(idx) {
+  if (!Array.isArray(data.sosMyLines)) return;
+  data.sosMyLines.splice(idx, 1);
+  saveData();
+  ui.sosCardIdx = 0;
+  render();
+  toast(t('sos_myline_deleted'));
+}
+function sosQuoteCardHtml() {
+  const cur = sosCardCurrent();
+  if (!cur) return '';
+  const item = cur.item;
+  return '<div class="sos-quote" id="sosQuoteCard">' +
+    '<div class="sq-head"><span class="sq-title">' + ico('heart', 13) + esc(t('sos_quote_title')) + '</span>' +
+      '<span class="sq-count" id="sosQuoteCounter">' + esc(t('sos_quote_count', { i: cur.index + 1, n: cur.total })) + '</span></div>' +
+    '<div class="sq-text" id="sosQuoteText">' + esc(item.text) + '</div>' +
+    (item.own ? '<div class="sq-own"><span class="pill pill-accent">' + esc(t('sos_myline_own')) + '</span>' +
+      '<button type="button" class="sos-mini-link" id="sosMyLineDel" onclick="deleteSosMyLine(' + item.idx + ')">' + ico('trash', 12) + esc(t('delete')) + '</button></div>' : '') +
+    '<div class="sq-foot"><button type="button" class="sos-mini-link" id="sosNextCard" onclick="sosNextCard()">' + ico('right', 13) + esc(t('sos_next_card')) + '</button></div>' +
+  '</div>';
+}
+function sosMyLineHtml() {
+  return '<div class="sos-myline">' +
+    '<div class="sml-title">' + ico('edit', 13) + esc(t('sos_myline_title')) + '</div>' +
+    '<div class="sml-row"><input class="sml-input" id="sosMyLineInput" type="text" maxlength="90" placeholder="' + esc(t('sos_myline_ph')) + '" value="">' +
+      '<button type="button" class="btn btn-sm btn-accent" id="btnAddSosLine" onclick="addSosMyLine()">' + ico('plus', 14) + esc(t('sos_myline_add')) + '</button></div>' +
+  '</div>';
+}
+function voiceSupported() { return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+function voiceNotesHtml() {
+  const supported = voiceSupported();
+  const vs = (mediaCache.voices || []);
+  let control = '';
+  if (!supported) {
+    control = '<div class="voice-msg" id="voiceStatus">' + esc(t('voice_unsupported')) + '</div>';
+  } else if (voiceRec.state === 'recording') {
+    control = '<div class="voice-rec-row" id="voiceRecRow"><span class="voice-dot"></span><span class="voice-time" id="voiceTime">' + esc(t('voice_recording', { t: voiceRec.elapsed })) + '</span>' +
+      '<button type="button" class="btn btn-sm btn-danger" id="btnVoiceStop" onclick="stopVoiceRecord()">' + ico('stop', 14) + esc(t('voice_stop')) + '</button></div>';
+  } else if (voiceRec.state === 'pending') {
+    control = '<div class="voice-pending" id="voicePending">' +
+      '<div class="vp-row"><span class="vp-t" id="voicePendingText">' + esc(t('voice_pending', { s: voiceRec.pendingDur })) + '</span>' +
+      '<audio class="voice-audio" id="voicePreviewAudio" controls src="' + esc(voiceRec.pendingUrl || '') + '"></audio></div>' +
+      '<div class="vp-actions"><button type="button" class="btn btn-sm btn-primary" id="btnVoiceSave" onclick="saveVoiceRecord()">' + ico('check', 14) + esc(t('voice_save')) + '</button>' +
+      '<button type="button" class="btn btn-sm btn-ghost" id="btnVoiceDiscard" onclick="discardVoiceRecord()">' + esc(t('voice_discard')) + '</button></div></div>';
+  } else {
+    control = '<button type="button" class="btn btn-sm btn-soft voice-rec-btn" id="btnVoiceRec" onclick="startVoiceRecord()">' + ico('mic', 15) + esc(t('voice_rec')) + '</button>';
+  }
+  const msg = voiceRec.message ? '<div class="voice-msg" id="voiceStatus" data-kind="' + esc(voiceRec.messageKind || 'info') + '">' + esc(voiceRec.message) + '</div>' : '';
+  const list = vs.length ? '<div class="voice-list" id="voiceList">' + vs.map((v) => {
+    const dur = Math.max(1, Math.round(v.dur || 0));
+    const playing = voiceRec.playingId === v.id;
+    return '<div class="voice-item" data-id="' + esc(v.id) + '">' +
+      '<button type="button" class="voice-play' + (playing ? ' on' : '') + '" id="voicePlay-' + esc(v.id) + '" aria-label="' + esc(playing ? t('voice_pause') : t('voice_play')) + '" onclick="toggleVoicePlay(\'' + esc(v.id) + '\')">' + ico(playing ? 'pause' : 'play', 15) + '</button>' +
+      '<div class="voice-info"><b>' + esc(t('voice_sec', { s: dur })) + '</b><span>' + esc(fmtDateTime(v.createdAt)) + '</span></div>' +
+      '<button type="button" class="voice-del" id="voiceDel-' + esc(v.id) + '" aria-label="' + esc(t('voice_del')) + '" onclick="deleteVoiceNote(\'' + esc(v.id) + '\')">' + ico('trash', 14) + '</button>' +
+    '</div>';
+  }).join('') + '</div>' : '<div class="voice-empty" id="voiceEmpty">' + esc(t('voice_empty')) + '</div>';
+  return '<div class="sos-voice" id="voiceSection">' +
+    '<div class="sv-head"><span class="sv-title">' + ico('mic', 14) + esc(t('voice_title')) + '</span></div>' +
+    '<div class="sv-sub">' + esc(t('voice_sub')) + '</div>' +
+    control + msg +
+    (supported && voiceRec.state === 'idle' ? '<div class="sv-hint">' + esc(t('voice_min_hint')) + '</div>' : '') +
+    list + '</div>';
+}
+function cleanupRecorder() {
+  if (voiceRec.timer) { clearInterval(voiceRec.timer); voiceRec.timer = null; }
+  try { if (voiceRec.stream) voiceRec.stream.getTracks().forEach((tr) => { try { tr.stop(); } catch (e) {} }); } catch (e) {}
+  voiceRec.stream = null;
+  voiceRec.mediaRecorder = null;
+}
+function startVoiceRecord() {
+  voiceRec.message = ''; voiceRec.messageKind = '';
+  if (!voiceSupported()) {
+    voiceRec.message = t('voice_unsupported'); voiceRec.messageKind = 'err'; render(); return;
+  }
+  if (voiceRec.state === 'recording') return;
+  navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+    try {
+      const mr = new MediaRecorder(stream);
+      voiceRec.stream = stream; voiceRec.mediaRecorder = mr; voiceRec.chunks = [];
+      mr.ondataavailable = (e) => { if (e.data && e.data.size > 0) voiceRec.chunks.push(e.data); };
+      mr.onstop = onVoiceRecorderStop;
+      mr.onerror = () => { cleanupRecorder(); voiceRec.state = 'idle'; voiceRec.message = t('voice_error'); voiceRec.messageKind = 'err'; render(); };
+      voiceRec.state = 'recording'; voiceRec.startedAt = Date.now(); voiceRec.elapsed = 0;
+      voiceRec.timer = setInterval(() => {
+        if (voiceRec.state !== 'recording') return;
+        voiceRec.elapsed = Math.floor((Date.now() - voiceRec.startedAt) / 1000);
+        const el = document.getElementById('voiceTime');
+        if (el) el.textContent = t('voice_recording', { t: voiceRec.elapsed });
+        if (voiceRec.elapsed >= 60) stopVoiceRecord();
+      }, 250);
+      mr.start();
+      render();
+    } catch (e) {
+      cleanupRecorder();
+      voiceRec.state = 'idle';
+      voiceRec.message = t('voice_error'); voiceRec.messageKind = 'err';
+      render();
+    }
+  }).catch((err) => {
+    cleanupRecorder();
+    voiceRec.state = 'idle';
+    const name = err && err.name;
+    voiceRec.message = (name === 'NotAllowedError' || name === 'SecurityError' || name === 'PermissionDeniedError') ? t('voice_denied') : t('voice_error');
+    voiceRec.messageKind = 'err';
+    render();
+  });
+}
+function stopVoiceRecord() {
+  if (voiceRec.state !== 'recording') return;
+  try {
+    if (voiceRec.mediaRecorder && voiceRec.mediaRecorder.state !== 'inactive') voiceRec.mediaRecorder.stop();
+    else { cleanupRecorder(); voiceRec.state = 'idle'; render(); }
+  } catch (e) { cleanupRecorder(); voiceRec.state = 'idle'; render(); }
+}
+function onVoiceRecorderStop() {
+  const dur = Math.max(1, Math.round((Date.now() - voiceRec.startedAt) / 1000));
+  const mr = voiceRec.mediaRecorder;
+  const chunks = voiceRec.chunks || [];
+  const type = (mr && mr.mimeType) || (chunks[0] && chunks[0].type) || 'audio/webm';
+  cleanupRecorder();
+  if (!chunks.length) {
+    voiceRec.state = 'idle'; voiceRec.message = t('voice_too_short'); voiceRec.messageKind = 'err'; render(); return;
+  }
+  const blob = new Blob(chunks, { type: type });
+  voiceRec.pendingBlob = blob;
+  voiceRec.pendingDur = Math.min(60, Math.max(1, dur));
+  if (voiceRec.pendingUrl) { try { URL.revokeObjectURL(voiceRec.pendingUrl); } catch (e) {} }
+  voiceRec.pendingUrl = URL.createObjectURL(blob);
+  voiceRec.state = 'pending';
+  render();
+}
+function saveVoiceRecord() {
+  if (voiceRec.state !== 'pending' || !voiceRec.pendingBlob || !data) return;
+  const rec = { id: uid(), account: accountKey(), blob: voiceRec.pendingBlob, dur: voiceRec.pendingDur, size: voiceRec.pendingBlob.size,
+    type: voiceRec.pendingBlob.type || 'audio/webm', createdAt: new Date().toISOString() };
+  idbPut('voices', rec).then(() => {
+    voiceRec.pendingBlob = null; voiceRec.pendingDur = 0;
+    if (voiceRec.pendingUrl) { try { URL.revokeObjectURL(voiceRec.pendingUrl); } catch (e) {} voiceRec.pendingUrl = ''; }
+    voiceRec.state = 'idle'; voiceRec.message = '';
+    return loadMediaForAccount();
+  }).then(() => {
+    if (ui.view === 'sos') render();
+    toast(t('voice_saved'));
+  }).catch(() => {
+    voiceRec.message = t('voice_error'); voiceRec.messageKind = 'err'; render();
+  });
+}
+function discardVoiceRecord(silent) {
+  voiceRec.pendingBlob = null; voiceRec.pendingDur = 0;
+  if (voiceRec.pendingUrl) { try { URL.revokeObjectURL(voiceRec.pendingUrl); } catch (e) {} voiceRec.pendingUrl = ''; }
+  voiceRec.state = 'idle';
+  if (!silent) render();
+}
+function toggleVoicePlay(id) {
+  const v = (mediaCache.voices || []).find((x) => x.id === id);
+  if (!v) return;
+  if (voiceRec.audio) { try { voiceRec.audio.pause(); } catch (e) {} voiceRec.audio = null; }
+  if (voiceRec.playingId === id) { voiceRec.playingId = null; render(); return; }
+  try {
+    const a = new Audio(v.url);
+    voiceRec.audio = a; voiceRec.playingId = id;
+    a.onended = () => { voiceRec.playingId = null; voiceRec.audio = null; if (ui.view === 'sos') render(); };
+    a.onerror = () => { voiceRec.playingId = null; voiceRec.audio = null; if (ui.view === 'sos') render(); };
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { voiceRec.playingId = null; voiceRec.audio = null; if (ui.view === 'sos') render(); });
+    render();
+  } catch (e) { voiceRec.playingId = null; render(); }
+}
+function deleteVoiceNote(id) {
+  if (voiceRec.playingId === id && voiceRec.audio) { try { voiceRec.audio.pause(); } catch (e) {} voiceRec.audio = null; voiceRec.playingId = null; }
+  idbDelete('voices', id).then(() => loadMediaForAccount()).then(() => {
+    if (ui.view === 'sos') render();
+    toast(t('voice_deleted'));
+  }).catch(() => {});
+}
+
 function viewSOS() {
   const beaten = data.urgesBeaten || 0;
   if (sos.state === 'idle') {
@@ -2610,6 +3541,7 @@ function viewSOS() {
         '</div>' +
       '</div>' +
       '<div class="sos-chip" style="margin-top:8px">' + ico('shield', 13) + esc(t('sos_beaten', { n: beaten })) + '</div>' +
+      sosQuoteCardHtml() + sosMyLineHtml() + voiceNotesHtml() +
     '</div>';
   }
   if (sos.state === 'done') {
@@ -2623,6 +3555,7 @@ function viewSOS() {
           '<button type="button" class="btn sos-btn-ghost" id="sosAgainBtn" onclick="sosStart()">' + esc(t('sos_done_again')) + '</button>' +
           '<button type="button" class="btn btn-accent" id="sosFinishBtn" onclick="sosFinish()">' + esc(t('sos_done_ok')) + '</button>' +
         '</div>' +
+        sosQuoteCardHtml() +
       '</div>' +
     '</div>';
   }
@@ -2640,6 +3573,7 @@ function viewSOS() {
         '<div class="breath-count" id="breathCount">4</div>' +
         '<div class="bp-sub" id="breathSub">' + esc(t('sos_inhale_sub')) + '</div></div>' +
       '<div class="sos-progress" style="margin-bottom:14px"><i id="sosProgFill" style="width:' + Math.min(100, (sos.elapsed / 600) * 100) + '%"></i></div>' +
+      sosQuoteCardHtml() +
       '<div class="sos-cards">' +
         '<div class="sos-card"><h4>' + ico('heart', 13) + esc(t('sos_reasons_title')) + '</h4>' + reasonsListHtml() + '</div>' +
         '<div class="sos-card red"><h4>' + ico('shield', 13) + esc(t('sos_flags_title')) + '</h4>' + flagsListHtml() + '</div>' +
@@ -2649,6 +3583,7 @@ function viewSOS() {
         '<button type="button" class="btn sos-btn-ghost" onclick="openModal(\'editReasons\')">' + ico('edit', 16) + esc(t('sos_edit_reasons')) + '</button>' +
       '</div>' +
       '<button type="button" class="sos-mini-link" id="sosSkipBtn" style="margin-top:10px" onclick="sosSkip()">' + esc(t('sos_demo_skip')) + '</button>' +
+      voiceNotesHtml() +
     '</div>' +
   '</div>';
 }
@@ -2660,7 +3595,8 @@ function initJournalDraft() {
   const c = (data && data.checkins || []).find((x) => x.date === tk);
   ui.moodDraft = c ? c.mood : 0;
   ui.urgeDraft = c ? c.urge : 2;
-  ui.noteDraft = c && c.note ? c.note : '';
+  ui.noteDraft = c && c.note ? c.note : (((data && data.drafts) || {}).checkinNote || '');
+  ui.ciTriggers = c && Array.isArray(c.triggers) ? c.triggers.slice() : [];
 }
 function moodFace(n, size) {
   const s = size || 34;
@@ -2684,7 +3620,14 @@ function setUrge(v) {
   const el = document.getElementById('urgeVal');
   if (el) el.textContent = ui.urgeDraft + ' · ' + urgeWord(ui.urgeDraft);
 }
-function setNote(v) { ui.noteDraft = v; }
+function setNote(v) { ui.noteDraft = v; setDraft('checkinNote', v); }
+function toggleCiTrigger(k) {
+  if (TRIGGERS.indexOf(k) < 0) return;
+  ui.ciTriggers = ui.ciTriggers || [];
+  const i = ui.ciTriggers.indexOf(k);
+  if (i >= 0) ui.ciTriggers.splice(i, 1); else ui.ciTriggers.push(k);
+  render();
+}
 function urgeWord(n) {
   if (n <= 2) return t('ci_urge_0');
   if (n <= 5) return t('ci_urge_mid');
@@ -2694,11 +3637,18 @@ function urgeWord(n) {
 function saveCheckin() {
   if (!ui.moodDraft) { toast(t('err_mood_pick')); return; }
   const tk = todayKey();
-  const entry = { id: uid(), date: tk, mood: Number(ui.moodDraft), urge: Number(ui.urgeDraft) || 0, note: (ui.noteDraft || '').trim().slice(0, 200), at: new Date().toISOString() };
+  const triggers = (ui.ciTriggers || []).filter((k) => TRIGGERS.indexOf(k) >= 0);
+  const entry = { id: uid(), date: tk, mood: Number(ui.moodDraft), urge: Number(ui.urgeDraft) || 0, note: (ui.noteDraft || '').trim().slice(0, 200), triggers: triggers, at: new Date().toISOString() };
   const idx = data.checkins.findIndex((x) => x.date === tk);
   if (idx >= 0) data.checkins[idx] = Object.assign({}, data.checkins[idx], entry, { id: data.checkins[idx].id || uid() });
   else data.checkins.push(entry);
   data.checkins.sort((a, b) => (a.date < b.date ? -1 : 1));
+  // keep one set of trigger records per check-in day
+  data.triggerLog = (data.triggerLog || []).filter((e) => !(e.source === 'checkin' && e.date === tk));
+  triggers.forEach((tag, i) => data.triggerLog.push({ id: uid() + 'c' + i, at: entry.at, tag: tag, source: 'checkin', date: tk }));
+  if (data.triggerLog.length > 300) data.triggerLog = data.triggerLog.slice(-300);
+  data.drafts = Object.assign({ chat: '', journal: '', checkinNote: '' }, data.drafts || {});
+  data.drafts.checkinNote = '';
   logEvent('checkin', { meta: entry.mood });
   saveData();
   render();
@@ -2744,6 +3694,8 @@ function saveJournal() {
   const text = (el && el.value || '').trim().slice(0, 4000);
   if (!text) { toast(t('err_journal_empty')); return; }
   data.journal.unshift({ id: uid(), date: todayKey(), text: text, at: new Date().toISOString() });
+  data.drafts = Object.assign({ chat: '', journal: '', checkinNote: '' }, data.drafts || {});
+  data.drafts.journal = '';
   logEvent('journal');
   saveData();
   render();
@@ -2803,10 +3755,82 @@ function viewPinGate() {
     '</div></div>';
 }
 
-function vaultThumbsHtml() {
-  const names = ['vt-a', 'vt-b', 'vt-c', 'vt-d', 'vt-e', 'vt-f'];
-  return '<div class="vault-grid">' + names.map((n, i) =>
-    '<div class="vault-thumb ' + n + '">' + (i < 3 ? '<span class="vt-cap">' + esc(t('v_photos_cap')) + '</span>' : '') + '</div>').join('') + '</div>';
+/* ---------- photo vault (real IndexedDB storage, canvas resize to max 1280px JPEG 0.8) ---------- */
+function photoVaultHtml() {
+  const photos = mediaCache.photos || [];
+  const grid = photos.length
+    ? '<div class="vault-grid" id="vaultGrid">' + photos.map((p) =>
+        '<div class="vault-thumb real" data-id="' + esc(p.id) + '">' +
+          '<img src="' + esc(p.url || '') + '" alt="' + esc(t('vault_view_title')) + '" loading="lazy">' +
+          '<button type="button" class="vault-del" id="vaultDel-' + esc(p.id) + '" aria-label="' + esc(t('delete')) + '" onclick="deleteVaultPhoto(\'' + esc(p.id) + '\')">' + ico('trash', 13) + '</button>' +
+        '</div>').join('') + '</div>'
+    : '<div class="vault-empty" id="vaultEmpty">' + esc(t('vault_grid_empty')) + '</div>';
+  const pinHint = !data.pinEnabled
+    ? '<div class="vault-pin-hint" id="vaultPinHint">' + ico('lock', 13) + '<span>' + esc(t('vault_pin_hint')) + '</span>' +
+        '<button type="button" class="link-btn" id="btnVaultPin" onclick="openModal(\'pinSetup\')">' + esc(t('vault_pin_cta')) + '</button></div>'
+    : '';
+  return '<div class="vault-real" id="vaultReal">' +
+    '<div class="vault-bar"><span class="hint" id="vaultCount">' + esc(t('vault_count', { n: photos.length })) + '</span>' +
+      '<button type="button" class="btn btn-soft btn-sm" id="btnVaultAdd" onclick="document.getElementById(\'vaultFile\').click()">' + ico('image', 14) + esc(t('vault_add')) + '</button>' +
+      '<input type="file" id="vaultFile" accept="image/*" multiple style="display:none" onchange="handleVaultFiles(this)"></div>' +
+    pinHint + grid + '</div>';
+}
+function resizeImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const max = 1280;
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (!w || !h) { URL.revokeObjectURL(url); reject(new Error('img-size')); return; }
+        const scale = Math.min(1, max / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        c.toBlob((blob) => {
+          if (blob) resolve({ blob: blob, w: w, h: h });
+          else reject(new Error('toBlob-failed'));
+        }, 'image/jpeg', 0.8);
+      } catch (e) { URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img-load-failed')); };
+    img.src = url;
+  });
+}
+function handleVaultFiles(input) {
+  const files = Array.from(input.files || []);
+  input.value = '';
+  if (!files.length || !data) return;
+  const acc = accountKey();
+  const images = files.filter((f) => !f.type || f.type.indexOf('image/') === 0);
+  if (!images.length) { toast(t('vault_bad_file')); return; }
+  let chain = Promise.resolve();
+  let okCount = 0, failCount = 0;
+  images.forEach((f) => {
+    chain = chain.then(() => resizeImageFile(f)).then((res) => {
+      const rec = { id: uid(), account: acc, blob: res.blob, w: res.w, h: res.h, size: res.blob.size, type: 'image/jpeg',
+        createdAt: new Date().toISOString(), name: (f.name || 'photo').slice(0, 60) };
+      return idbPut('photos', rec).then(() => { okCount++; });
+    }).catch(() => { failCount++; });
+  });
+  chain.then(() => loadMediaForAccount()).then(() => {
+    if (ui.view === 'journal') render();
+    if (okCount) toast(t('vault_added'));
+    if (failCount && !okCount) toast(t('vault_size_err'));
+  }).catch(() => { toast(t('vault_size_err')); });
+}
+function deleteVaultPhoto(id) {
+  idbDelete('photos', id).then(() => loadMediaForAccount()).then(() => {
+    if (ui.view === 'journal') render();
+    toast(t('vault_deleted'));
+  }).catch(() => {});
 }
 
 function viewJournal() {
@@ -2827,6 +3851,11 @@ function viewJournal() {
       '<input type="range" class="range" id="urgeRange" min="0" max="10" step="1" value="' + Number(ui.urgeDraft || 0) + '" oninput="setUrge(this.value)">' +
       '<div class="urge-scale"><span>0 · ' + esc(t('ci_urge_0')) + '</span><span>10 · ' + esc(t('ci_urge_max')) + '</span></div>' +
     '</div>' +
+    '<div class="trig-block" id="ciTrigBlock"><div class="trig-label">' + esc(t('trig_title')) + '</div>' +
+      '<div class="trig-chips" id="ciTriggers">' + TRIGGERS.map((k) => {
+        const on = (ui.ciTriggers || []).indexOf(k) >= 0;
+        return '<button type="button" class="trig-chip ' + (on ? 'on' : '') + '" id="ciTrig-' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="toggleCiTrigger(\'' + k + '\')">' + esc(triggerLabel(k)) + '</button>';
+      }).join('') + '</div></div>' +
     '<div class="field" style="margin-top:12px;margin-bottom:0"><textarea class="input" id="ciNote" rows="2" maxlength="200" placeholder="' + esc(t('ci_note_ph')) + '" oninput="setNote(this.value)">' + esc(ui.noteDraft || '') + '</textarea></div>' +
     '<button type="button" class="btn btn-primary btn-block" id="btnSaveCheckin" style="margin-top:12px" onclick="saveCheckin()">' + ico('check', 17) + esc(t('ci_save')) + '</button>' +
   '</div>';
@@ -2848,10 +3877,12 @@ function viewJournal() {
     '<div class="je-text">' + esc(j.text) + '</div>' +
     '<button type="button" class="je-del" aria-label="' + esc(t('delete')) + '" onclick="openModal(\'confirmDelJournal\',\'' + esc(j.id) + '\')">' + ico('trash', 15) + '</button></div>').join('');
 
+  const journalDraft = (data.drafts && data.drafts.journal) || '';
   const journalCard = '<div class="card">' +
     '<div class="section-head"><h3 class="section-title">' + ico('book', 17) + esc(t('jr_title')) + '</h3></div>' +
-    '<textarea class="input" id="jText" rows="4" maxlength="4000" placeholder="' + esc(t('jr_ph')) + '"></textarea>' +
+    '<textarea class="input" id="jText" rows="4" maxlength="4000" placeholder="' + esc(t('jr_ph')) + '" oninput="setDraft(\'journal\', this.value)">' + esc(journalDraft) + '</textarea>' +
     '<button type="button" class="btn btn-soft btn-block" id="btnSaveJournal" style="margin-top:10px" onclick="saveJournal()">' + ico('edit', 16) + esc(t('jr_save')) + '</button>' +
+    (journalDraft ? '<div class="hint draft-hint" id="journalDraftHint">' + ico('edit', 12) + esc(t('draft_hint')) + '</div>' : '') +
     (entries ? '<div class="journal-list">' + entries + '</div>' : '<div class="empty"><div class="e-ico">' + ico('book', 20) + '</div>' + esc(t('jr_empty')) + '</div>') +
   '</div>';
 
@@ -2880,7 +3911,7 @@ function viewJournal() {
   } else {
     photoCard = '<div class="pro-card" id="proPhotos">' +
       '<span class="pc-ico">' + ico('image', 20) + '</span><span class="pc-body"><span class="pc-t">' + esc(t('v_photos_t')) + ' ' + proChip + '</span><span class="pc-d">' + esc(t('v_photos_d')) + '</span></span>' +
-      '<span class="pc-extra">' + vaultThumbsHtml() + '<div class="hint" style="margin-top:8px">' + esc(t('v_photos_note')) + '</div></span></div>';
+      '<span class="pc-extra vault-extra">' + photoVaultHtml() + '<div class="hint" style="margin-top:8px">' + esc(t('v_photos_note')) + '</div></span></div>';
   }
 
   // Risky hour card
@@ -2942,6 +3973,7 @@ function usePrompt(i) {
   if (!el) return;
   const txt = t('prompt_' + i);
   el.value = el.value.trim() ? el.value + ' ' + txt + ' ' : txt + ' ';
+  setDraft('journal', el.value);
   el.focus();
   try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
 }
@@ -3026,7 +4058,7 @@ function viewMypage() {
     '<div class="section-head" style="margin-bottom:4px"><h3 class="section-title">' + ico('user', 17) + esc(t('my_account_title')) + '</h3></div>' +
     '<div class="menu-list">' +
       '<button type="button" class="menu-item" id="btnChangePw" onclick="' + (guest ? 'toast(t(\'my_change_pw_guest_d\'))' : 'openModal(\'changePw\')') + '"><span class="mi-ico">' + ico('key', 18) + '</span><span><span class="mi-t" style="display:block">' + esc(t('my_change_pw')) + '</span><span class="mi-d" style="display:block">' + esc(t(guest ? 'my_change_pw_guest_d' : 'my_change_pw_d')) + '</span></span><span class="mi-go">' + ico('right', 17) + '</span></button>' +
-      '<button type="button" class="menu-item" id="btnExport" onclick="exportData()"><span class="mi-ico">' + ico('down', 18) + '</span><span><span class="mi-t" style="display:block">' + esc(t('my_export')) + '</span><span class="mi-d" style="display:block">' + esc(t('my_export_d')) + '</span></span><span class="mi-go">' + ico('right', 17) + '</span></button>' +
+      '<button type="button" class="menu-item" id="btnExport" onclick="exportData()"><span class="mi-ico">' + ico('down', 18) + '</span><span><span class="mi-t" style="display:block">' + esc(t('my_export')) + '</span><span class="mi-d" style="display:block">' + esc(t('my_export_d')) + '</span><span class="mi-d" style="display:block" id="lastBackupLine">' + esc(data.lastBackupAt ? t('backup_last', { date: fmtDateTime(data.lastBackupAt) }) : t('backup_last_none')) + '</span></span><span class="mi-go">' + ico('right', 17) + '</span></button>' +
       '<button type="button" class="menu-item" id="btnImport" onclick="document.getElementById(\'importFile\').click()"><span class="mi-ico">' + ico('up', 18) + '</span><span><span class="mi-t" style="display:block">' + esc(t('my_import')) + '</span><span class="mi-d" style="display:block">' + esc(t('my_import_d')) + '</span></span><span class="mi-go">' + ico('right', 17) + '</span></button>' +
     '</div>' +
     '<input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="handleImportFile(this)">' +
@@ -3041,7 +4073,8 @@ function viewMypage() {
   '</div>';
 
   return '<div class="view-head"><div><h1 class="view-title">' + esc(t('my_title')) + '</h1><p class="view-sub">' + esc(t('my_sub')) + '</p></div></div>' +
-    '<div class="mypage-grid">' +
+    backupBannerHtml() +
+    '<div class="mypage-grid" style="margin-top:16px">' +
       '<div class="stack">' + profile + planCard +
         '<button type="button" class="admin-entry" id="btnAdminEntry" onclick="go(\'admin\')"><span class="ae-ico">' + ico('crown', 20) + '</span><div><div class="ae-t">' + esc(t('my_admin_entry_t')) + '</div><div class="ae-d">' + esc(t('my_admin_entry_d')) + '</div></div></button>' +
       '</div>' +
@@ -3052,8 +4085,11 @@ function viewMypage() {
 }
 
 function exportData() {
+  if (!data) return;
+  data.lastBackupAt = new Date().toISOString();
+  data.backupSnoozeAt = null;
   const payload = {
-    app: 'NoTalk', version: '0.1', exportedAt: new Date().toISOString(),
+    app: 'NoTalk', version: '0.6', exportedAt: new Date().toISOString(),
     account: { nickname: currentNickname(), email: session.guest ? null : session.email, guest: !!session.guest },
     data: data,
   };
@@ -3066,7 +4102,9 @@ function exportData() {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+  saveData();
   toast(t('toast_exported'));
+  if (ui.view === 'mypage' || ui.view === 'home') render();
 }
 function handleImportFile(input) {
   const f = input.files && input.files[0];
@@ -3126,6 +4164,7 @@ async function changePw() {
 async function confirmDeleteAccount() {
   modalErr('');
   if (session.guest) {
+    idbClearAccount('guest');
     removeLS(K.data('guest'));
     closeModal(true);
     clearSession();
@@ -3142,6 +4181,7 @@ async function confirmDeleteAccount() {
   const h = await hashPw(pw, u.salt);
   if (h !== u.pw) return modalErr(t('err_pw_current'));
   const email = session.email;
+  idbClearAccount(email);
   delete users[email];
   saveUsers();
   removeLS(K.data(email));
@@ -3286,12 +4326,14 @@ function fillSample() {
 function confirmResetData() {
   const plan = data.plan;
   const theme = data.themeKey;
+  const acc = accountKey();
   data = defaultData();
   data.plan = plan;
   data.themeKey = theme;
   logEvent('reset_data');
   saveData();
   applyTheme();
+  if (acc) idbClearAccount(acc).then(() => loadMediaForAccount());
   closeModal();
   render();
   toast(t('toast_reset_data'));
@@ -3305,6 +4347,7 @@ function confirmResetAll() {
     }
     del.forEach((k) => localStorage.removeItem(k));
   } catch (e) {}
+  idbWipeAll();
   clearSession();
   users = {}; settings = { freeChatLimit: 10 }; session = null; data = null;
   ui.view = 'home'; ui.modal = null; ui.journalUnlocked = false; ui.authTab = 'login';
@@ -3369,11 +4412,11 @@ function buildSampleData(lang, plan) {
   }
   d.journal = (L ? [
     ['오늘도 연락하지 않았다. 퇴근길에 그 골목을 지나는데 심장이 빨리 뛰었다. 그래도 괜찮아. 오늘은 내가 이겼다.', 1],
-    ['새벽 두 시에 가짜 톡방에 한참을 썼다. 보내지 않아도 마음이 조금 가벼워졌다.', 5],
+    ['늦은 밤에 가짜 톡방에 한참을 썼다. 보내지 않아도 마음이 조금 가벼워졌다.', 5],
     ['그 사람의 부재보다 내가 잃어버렸던 밤의 평온이 더 크다는 걸 알았다.', 11],
   ] : [
     ['No contact again today. My heart raced passing that street after work. Still okay. I won today.', 1],
-    ['At 2 a.m. I wrote for a long time in the fake chat. Not sending it still made me a little lighter.', 5],
+    ['Late one night I wrote for a long time in the fake chat. Not sending it still made me a little lighter.', 5],
     ['I realized the calm nights I got back matter more than their absence.', 11],
   ]).map((it, i) => { const dt = new Date(now - it[1] * DAY); return { id: uid() + 'j' + i, date: dateKey(dt), text: it[0], at: dt.toISOString() }; });
   d.events = [
@@ -3385,6 +4428,34 @@ function buildSampleData(lang, plan) {
   ];
   d.sosCount = 3;
   d.urgesBeaten = 4;
+  // v0.6 sample: reached-out pattern (top weekday = Saturday, top band = evening)
+  const sat = new Date(now); sat.setHours(22, 40, 0, 0); sat.setDate(sat.getDate() - ((sat.getDay() + 1) % 7));
+  if (sat.getTime() > now) sat.setDate(sat.getDate() - 7);
+  const satAt = (daysBack, mins) => new Date(sat.getTime() - daysBack * DAY + mins * 60000).toISOString();
+  d.reachedOut = L ? [
+    { id: uid() + 'ro1', at: satAt(0, 1), note: '갑자기 잘 지내냐고 물어봄' },
+    { id: uid() + 'ro2', at: satAt(7, 20), note: '생일 축하한다고 연락옴' },
+    { id: uid() + 'ro3', at: satAt(14, 35), note: '내 물건 찾는다고 연락' },
+    { id: uid() + 'ro4', at: satAt(3, 55), note: '늦은 밤에 보고 싶다고 함' },
+  ] : [
+    { id: uid() + 'ro1', at: satAt(0, 1), note: 'Asked how I have been' },
+    { id: uid() + 'ro2', at: satAt(7, 20), note: 'Texted happy birthday' },
+    { id: uid() + 'ro3', at: satAt(14, 35), note: 'Asked for their things back' },
+    { id: uid() + 'ro4', at: satAt(3, 55), note: 'Said they missed me late at night' },
+  ];
+  d.triggerLog = [
+    { id: uid() + 't1', at: new Date(now - 11 * DAY).toISOString(), tag: 'night', source: 'reset' },
+    { id: uid() + 't2', at: new Date(now - 8 * DAY).toISOString(), tag: 'night', source: 'checkin', date: dateKey(new Date(now - 8 * DAY)) },
+    { id: uid() + 't3', at: new Date(now - 6 * DAY).toISOString(), tag: 'alcohol', source: 'checkin', date: dateKey(new Date(now - 6 * DAY)) },
+    { id: uid() + 't4', at: new Date(now - 4 * DAY).toISOString(), tag: 'night', source: 'reset' },
+    { id: uid() + 't5', at: new Date(now - 3 * DAY).toISOString(), tag: 'lonely', source: 'checkin', date: dateKey(new Date(now - 3 * DAY)) },
+    { id: uid() + 't6', at: new Date(now - 1 * DAY).toISOString(), tag: 'sns', source: 'checkin', date: dateKey(new Date(now - 1 * DAY)) },
+    { id: uid() + 't7', at: new Date(now - 12 * 3600000).toISOString(), tag: 'lonely', source: 'reset' },
+  ];
+  d.sosMyLines = L ? ['오늘 밤은 보내지 않기로 했어. 나는 내 편이야.'] : ['Not tonight. I am on my own side.'];
+  d.lastBackupAt = null;
+  d.backupSnoozeAt = null;
+  d.drafts = { chat: '', journal: '', checkinNote: '' };
   return d;
 }
 
@@ -3392,6 +4463,7 @@ function buildSampleData(lang, plan) {
 function openModal(type, payload) {
   ui.modal = { type: type, payload: payload || null };
   ui.modalErr = null;
+  if (type === 'confirmReset') ui.modalTriggers = [];
   renderModal();
 }
 function closeModal(silent) {
@@ -3440,7 +4512,7 @@ function renderModal() {
   if (!ui.modal) { root.innerHTML = ''; return; }
   const type = ui.modal.type;
   let html = '';
-  const center = ['terms', 'privacy', 'setContact', 'confirmReset', 'confirmClearChat', 'editReasons', 'pinSetup', 'changePw', 'confirmDelete', 'confirmProOff', 'confirmResetData', 'confirmResetAll', 'confirmImport', 'confirmPinOff', 'confirmDelJournal'].includes(type);
+  const center = ['terms', 'privacy', 'setContact', 'reachedOut', 'confirmReset', 'confirmClearChat', 'editReasons', 'pinSetup', 'changePw', 'confirmDelete', 'confirmProOff', 'confirmResetData', 'confirmResetAll', 'confirmImport', 'confirmPinOff', 'confirmDelJournal'].includes(type);
   switch (type) {
     case 'terms':
     case 'privacy': {
@@ -3469,18 +4541,37 @@ function renderModal() {
         '<button type="button" class="btn btn-primary" id="btnSaveContact" onclick="saveContact()">' + esc(t('save')) + '</button></div>', true);
       break;
     }
+    case 'reachedOut': {
+      html = modalShell(modalHead(t('reached_modal_title'), t('reached_modal_sub')) +
+        '<div class="field"><label for="roDate">' + esc(t('reached_date_label')) + '</label><input class="input" id="roDate" type="datetime-local" value="' + toLocalInput(new Date()) + '" max="' + toLocalInput(new Date(Date.now() + 86400000)) + '"></div>' +
+        '<div class="quick-dates ro-quick">' +
+          '<button type="button" onclick="quickReachedDate(\'now\')">' + esc(t('qd_now')) + '</button>' +
+          '<button type="button" onclick="quickReachedDate(\'yday\')">' + esc(t('qd_yday')) + '</button>' +
+        '</div>' +
+        '<div class="field" style="margin-top:14px"><label for="roNote">' + esc(t('reached_note_label')) + '</label><input class="input" id="roNote" type="text" maxlength="80" placeholder="' + esc(t('reached_note_ph')) + '"></div>' +
+        errLine() +
+        '<div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal()">' + esc(t('cancel')) + '</button>' +
+        '<button type="button" class="btn btn-primary" id="btnSaveReached" onclick="saveReachedOut()">' + esc(t('save')) + '</button></div>', true);
+      break;
+    }
     case 'confirmReset': {
       html = modalShell('<div class="confirm-ico">' + ico('heartpulse', 24) + '</div>' +
         '<h2 class="modal-title">' + esc(t('reset_title')) + '</h2><p class="modal-sub" style="margin-bottom:4px">' + esc(t('reset_body')) + '</p>' +
+        '<div class="trig-block" style="margin-top:14px"><div class="trig-label">' + esc(t('reset_trig_title')) + '</div><div class="trig-chips" id="resetTriggers">' +
+          TRIGGERS.map((k) => {
+            const on = (ui.modalTriggers || []).indexOf(k) >= 0;
+            return '<button type="button" class="trig-chip ' + (on ? 'on' : '') + '" id="rstTrig-' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="toggleModalTrigger(\'' + k + '\')">' + esc(triggerLabel(k)) + '</button>';
+          }).join('') +
+        '</div></div>' +
         '<div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal()">' + esc(t('cancel')) + '</button>' +
         '<button type="button" class="btn btn-accent" id="btnConfirmReset" onclick="confirmResetStreak()">' + esc(t('reset_ok')) + '</button></div>', true);
       break;
     }
     case 'confirmClearChat': {
-      html = modalShell('<div class="confirm-ico danger">' + ico('trash', 24) + '</div>' +
+      html = modalShell('<div class="confirm-ico danger">' + ico('flame', 24) + '</div>' +
         '<h2 class="modal-title">' + esc(t('chat_clear_title')) + '</h2><p class="modal-sub" style="margin-bottom:4px">' + esc(t('chat_clear_body')) + '</p>' +
         '<div class="modal-actions"><button type="button" class="btn btn-ghost" onclick="closeModal()">' + esc(t('cancel')) + '</button>' +
-        '<button type="button" class="btn btn-danger" id="btnConfirmClearChat" onclick="clearChat()">' + esc(t('delete')) + '</button></div>', true);
+        '<button type="button" class="btn btn-danger" id="btnConfirmClearChat" onclick="clearChat()">' + ico('flame', 15) + esc(t('chat_burn_btn')) + '</button></div>', true);
       break;
     }
     case 'editReasons': {
@@ -3607,7 +4698,12 @@ function boot() {
   window.__notalk = {
     missingI18n: () => Array.from(missingI18n),
     lang: () => ui.lang,
-    version: '0.1',
+    version: '0.6',
+    sosCardCount: () => ({ ko: SOS_CARDS.ko.length, en: SOS_CARDS.en.length }),
+    mediaInfo: mediaInfo,
+    reachedStats: () => reachedStats(),
+    triggerTop: (n) => triggerTop(n),
+    backupDue: () => backupDueInfo(),
   };
 }
 

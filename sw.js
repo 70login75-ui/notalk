@@ -1,4 +1,4 @@
-const CACHE = "notalk-v0.5.0";
+const CACHE = "notalk-v0.6.0";
 const SHELL = [
   "./",
   "./index.html",
